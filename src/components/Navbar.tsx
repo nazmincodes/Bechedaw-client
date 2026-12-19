@@ -1,10 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 type NavbarProps = {
   dark: boolean;
   setDark: (value: boolean) => void;
 };
 
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+};
+
 export default function Navbar({ dark, setDark }: NavbarProps) {
+  const router = useRouter();
+
+  const [user, setUser] = useState<User | null>(null);
+
+  // Get logged-in user
+  useEffect(() => {
+    const savedUser = localStorage.getItem("user");
+
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+    }
+  }, []);
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setUser(null);
+    router.push("/");
+  };
+
   return (
     <nav
       className={`sticky top-0 z-50 border-b backdrop-blur-xl ${
@@ -14,10 +48,13 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-       <Link href="/" className="text-2xl font-extrabold tracking-tight">
-  Beche<span className="text-violet-600">daw.</span>
-</Link>
 
+        {/* Logo */}
+        <Link href="/" className="text-2xl font-extrabold tracking-tight">
+          Beche<span className="text-violet-600">daw.</span>
+        </Link>
+
+        {/* Navigation Links */}
         <div className="hidden items-center gap-8 text-sm font-medium md:flex">
           <Link href="/" className="text-violet-600">
             Home
@@ -36,7 +73,10 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
           </Link>
         </div>
 
+        {/* Right Side */}
         <div className="flex items-center gap-3">
+
+          {/* Theme Button */}
           <button
             onClick={() => setDark(!dark)}
             className={`rounded-full border px-4 py-2 text-sm transition ${
@@ -48,12 +88,35 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
             {dark ? "☀️ Light" : "🌙 Dark"}
           </button>
 
-          <a
-            href="/login"
-            className="hidden rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 sm:block"
-          >
-            Sign In
-          </a>
+          {/* User / Sign In */}
+          {user ? (
+            <div className="flex items-center gap-3">
+
+              <span
+                className={`hidden text-sm font-bold sm:block ${
+                  dark ? "text-white" : "text-gray-800"
+                }`}
+              >
+                Hi, {user.name}
+              </span>
+
+              <button
+                onClick={handleLogout}
+                className="rounded-full bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600"
+              >
+                Logout
+              </button>
+
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+            >
+              Sign In
+            </Link>
+          )}
+
         </div>
       </div>
     </nav>
