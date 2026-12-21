@@ -125,6 +125,7 @@ export default function SellerListingsPage() {
     <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-7xl">
 
+        {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="mb-2 text-sm font-bold text-violet-600">
@@ -149,7 +150,7 @@ export default function SellerListingsPage() {
             </Link>
 
             <Link
-              href="/seller/listings/create"
+             href="/seller/dashboard/listings/create"
               className="rounded-xl bg-violet-600 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-violet-700"
             >
               + Add New Listing
@@ -157,12 +158,14 @@ export default function SellerListingsPage() {
           </div>
         </div>
 
+        {/* Error */}
         {error && (
           <div className="mb-6 rounded-xl bg-red-50 p-4 text-red-600">
             {error}
           </div>
         )}
 
+        {/* Statistics */}
         <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
@@ -172,17 +175,23 @@ export default function SellerListingsPage() {
             },
             {
               label: "Approved",
-              value: listings.filter((item) => item.status === "APPROVED").length,
+              value: listings.filter(
+                (item) => item.status === "APPROVED"
+              ).length,
               color: "text-green-600",
             },
             {
               label: "Pending",
-              value: listings.filter((item) => item.status === "PENDING").length,
+              value: listings.filter(
+                (item) => item.status === "PENDING"
+              ).length,
               color: "text-amber-500",
             },
             {
               label: "Rejected",
-              value: listings.filter((item) => item.status === "REJECTED").length,
+              value: listings.filter(
+                (item) => item.status === "REJECTED"
+              ).length,
               color: "text-red-500",
             },
           ].map((stat) => (
@@ -193,13 +202,17 @@ export default function SellerListingsPage() {
               <p className="text-sm font-medium text-gray-500">
                 {stat.label}
               </p>
-              <h2 className={`mt-3 text-3xl font-extrabold ${stat.color}`}>
+
+              <h2
+                className={`mt-3 text-3xl font-extrabold ${stat.color}`}
+              >
                 {stat.value}
               </h2>
             </div>
           ))}
         </div>
 
+        {/* Product Listings */}
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="mb-7 text-2xl font-bold text-gray-900">
             Your Products
@@ -208,14 +221,17 @@ export default function SellerListingsPage() {
           {listings.length === 0 ? (
             <div className="rounded-xl bg-gray-50 py-16 text-center">
               <p className="text-4xl">📦</p>
+
               <h3 className="mt-4 text-xl font-bold text-gray-800">
                 No Listings Yet
               </h3>
+
               <p className="mt-2 text-sm text-gray-500">
                 Start selling by adding your first product.
               </p>
+
               <Link
-                href="/seller/listings/create"
+                href="/seller/dashboard/listings/create"
                 className="mt-6 inline-block rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white hover:bg-violet-700"
               >
                 Add Your First Product
@@ -228,6 +244,7 @@ export default function SellerListingsPage() {
                   key={listing._id}
                   className="flex flex-col gap-5 rounded-2xl border border-gray-100 p-5 transition hover:border-violet-200 md:flex-row md:items-center"
                 >
+                  {/* Product Image */}
                   {listing.images?.[0] ? (
                     <img
                       src={listing.images[0]}
@@ -240,6 +257,7 @@ export default function SellerListingsPage() {
                     </div>
                   )}
 
+                  {/* Product Information */}
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-gray-900">
                       {listing.title}
@@ -262,7 +280,17 @@ export default function SellerListingsPage() {
                     </span>
                   </div>
 
-                  <div className="flex gap-3">
+                  {/* Actions */}
+                  <div className="flex flex-wrap gap-3">
+                    {listing.status === "PENDING" && (
+                      <Link
+                        href={`/seller/dashboard/listings/edit/${listing._id}`}
+                        className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                      >
+                        Edit
+                      </Link>
+                    )}
+
                     <button
                       onClick={() => deleteListing(listing._id)}
                       className="rounded-xl border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50"

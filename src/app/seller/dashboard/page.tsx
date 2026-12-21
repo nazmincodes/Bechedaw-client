@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -161,7 +160,7 @@ export default function SellerDashboard() {
 
         {/* Statistics */}
         <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
+         
           <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <p className="text-sm font-medium text-gray-500">
               Total Orders
@@ -199,7 +198,70 @@ export default function SellerDashboard() {
           </div>
 
         </div>
+                {/* Seller Quick Actions */}
+        <div className="mb-10 grid gap-5 md:grid-cols-2">
 
+          {/* My Listings */}
+          <Link
+            href="/seller/dashboard/listings"
+            className="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-bold text-violet-600">
+                  PRODUCT MANAGEMENT
+                </p>
+
+                <h2 className="mt-3 text-2xl font-extrabold text-gray-900">
+                  My Listings
+                </h2>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  View, edit and manage all your products.
+                </p>
+              </div>
+
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-3xl transition group-hover:bg-violet-600">
+                📦
+              </div>
+            </div>
+
+            <p className="mt-6 font-bold text-violet-600">
+              Manage Listings →
+            </p>
+          </Link>
+
+          {/* Add New Product */}
+          <Link
+            href="/seller/dashboard/listings/create"
+            className="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-lg"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-bold text-green-600">
+                  START SELLING
+                </p>
+
+                <h2 className="mt-3 text-2xl font-extrabold text-gray-900">
+                  Add New Product
+                </h2>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Create a new product listing for buyers.
+                </p>
+              </div>
+
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-green-100 text-3xl transition group-hover:bg-green-600">
+                ➕
+              </div>
+            </div>
+
+            <p className="mt-6 font-bold text-green-600">
+              Create Listing →
+            </p>
+          </Link>
+
+        </div>
         {/* Orders */}
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
 
