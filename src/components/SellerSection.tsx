@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function SellerSection() {
   return (
     <section id="seller" className="mx-auto max-w-7xl px-5 py-20">
@@ -22,12 +24,12 @@ export default function SellerSection() {
             connect with buyers who are looking for great deals.
           </p>
 
-          <a
-            href="/login"
+          <Link
+            href="/seller/apply"
             className="mt-8 inline-block rounded-full bg-white px-8 py-4 text-sm font-bold text-violet-700 transition hover:-translate-y-1 hover:bg-violet-50"
           >
             Become a Seller →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

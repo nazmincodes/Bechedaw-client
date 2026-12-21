@@ -1,0 +1,508 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+};
+
+type Application = {
+  _id: string;
+  businessName: string;
+  phone: string;
+  address: string;
+  description: string;
+  status: string;
+  user?: {
+    name?: string;
+    email?: string;
+  };
+  applicant?: {
+    name?: string;
+    email?: string;
+  };
+};
+
+export default function DashboardPage() {
+  const router = useRouter();
+
+  const [user, setUser] = useState<User | null>(null);
+  const [applications, setApplications] = useState<Application[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [appLoading, setAppLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const token =
+    typeof window !== "undefined"
+      ? localStorage.getItem("token")
+      : null;
+
+  const fetchApplications = async (authToken: string) => {
+    try {
+      setAppLoading(true);
+
+      const response = await fetch(
+        "http://localhost:5000/api/seller-applications",
+        {
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Failed to load applications."
+        );
+      }
+
+      setApplications(result.data || []);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to load applications."
+      );
+    } finally {
+      setAppLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      const authToken = localStorage.getItem("token");
+
+      if (!authToken) {
+        router.push("/login");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/users/me",
+          {
+            headers: {
+              Authorization: `Bearer ${authToken}`,
+            },
+          }
+        );
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          router.push("/login");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(result.message || "Failed to load profile.");
+        }
+
+        const profile = result.data;
+
+        const userData = {
+          id: profile._id,
+          name: profile.name,
+          email: profile.email,
+          role: profile.role,
+        };
+
+        setUser(userData);
+        localStorage.setItem("user", JSON.stringify(userData));
+
+        if (profile.role === "ADMIN") {
+          await fetchApplications(authToken);
+        }
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserProfile();
+  }, [router]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/");
+  };
+
+  const handleApplicationAction = async (
+    applicationId: string,
+    action: "approve" | "reject"
+  ) => {
+    const confirmed = window.confirm(
+      action === "approve"
+        ? "Are you sure you want to approve this seller?"
+        : "Are you sure you want to reject this application?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const authToken = localStorage.getItem("token");
+
+      const response = await fetch(
+        `http://localhost:5000/api/seller-applications/${applicationId}/${action}`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Action failed.");
+      }
+
+      alert(
+        action === "approve"
+          ? "Seller approved successfully!"
+          : "Application rejected successfully!"
+      );
+
+      if (authToken) {
+        await fetchApplications(authToken);
+      }
+    } catch (err) {
+      alert(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong."
+      );
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f8f9ff]">
+        <p className="font-semibold text-violet-600">
+          Loading Dashboard...
+        </p>
+      </div>
+    );
+  }
+
+  if (error || !user) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f8f9ff]">
+        <p className="font-semibold text-red-500">
+          {error || "Unable to load profile."}
+        </p>
+
+        <button
+          onClick={() => router.push("/login")}
+          className="rounded-full bg-violet-600 px-5 py-2 text-white"
+        >
+          Go to Login
+        </button>
+      </div>
+    );
+  }
+
+  const handleRoleDashboard = () => {
+    if (user.role === "SELLER") {
+      router.push("/seller/dashboard");
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
+      <div className="mx-auto max-w-7xl">
+
+        {/* Header */}
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <Link href="/" className="text-2xl font-extrabold text-gray-900">
+            Beche<span className="text-violet-600">daw.</span>
+          </Link>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700"
+            >
+              Back to Home
+            </Link>
+
+            <button
+              onClick={handleLogout}
+              className="rounded-full bg-red-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+
+        {/* Welcome */}
+        <section className="mb-10 rounded-3xl bg-gradient-to-r from-violet-700 to-indigo-900 p-8 text-white shadow-xl md:p-12">
+          <p className="mb-3 text-sm font-medium text-violet-200">
+            {user.role} DASHBOARD
+          </p>
+
+          <h1 className="mb-3 text-3xl font-extrabold md:text-4xl">
+            Welcome back, {user.name}! 👋
+          </h1>
+
+          <p className="text-sm text-violet-100 md:text-base">
+            Manage your marketplace activities from here.
+          </p>
+        </section>
+
+        {/* Profile */}
+        <section className="mb-10 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
+          <h2 className="mb-6 text-xl font-bold text-gray-900">
+            Profile Information
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-5">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-2xl font-bold text-violet-700">
+              {user.name.charAt(0).toUpperCase()}
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">
+                {user.name}
+              </h3>
+
+              <p className="text-sm text-gray-500">{user.email}</p>
+
+              <span className="mt-2 inline-block rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-700">
+                {user.role}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* ADMIN DASHBOARD */}
+        {user.role === "ADMIN" && (
+          <section>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-extrabold text-gray-900">
+                  Seller Applications
+                </h2>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Review and manage seller registration requests.
+                </p>
+              </div>
+
+              <button
+                onClick={() => fetchApplications(token || "")}
+                className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white hover:bg-violet-700"
+              >
+                Refresh
+              </button>
+            </div>
+
+            {appLoading ? (
+              <p className="py-10 text-center text-violet-600">
+                Loading applications...
+              </p>
+            ) : applications.length === 0 ? (
+              <div className="rounded-2xl bg-white p-12 text-center shadow-sm">
+                <p className="text-lg font-bold text-gray-800">
+                  No Seller Applications
+                </p>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  New seller applications will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {applications.map((application) => (
+                  <div
+                    key={application._id}
+                    className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-xl font-bold text-gray-900">
+                          {application.businessName}
+                        </h3>
+
+                        <p className="mt-2 text-sm text-gray-500">
+                          {application.user?.name ||
+                            application.applicant?.name ||
+                            "Applicant"}
+                        </p>
+
+                        <p className="text-sm text-gray-500">
+                          {application.user?.email ||
+                            application.applicant?.email ||
+                            ""}
+                        </p>
+                      </div>
+
+                      <span className="rounded-full bg-amber-50 px-4 py-2 text-xs font-bold text-amber-700">
+                        {application.status || "PENDING"}
+                      </span>
+                    </div>
+
+                    <div className="mt-5 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
+                      <div>
+                        <p className="text-xs font-bold uppercase text-gray-400">
+                          Phone
+                        </p>
+                        <p className="mt-1 text-sm text-gray-700">
+                          {application.phone}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-xs font-bold uppercase text-gray-400">
+                          Address
+                        </p>
+                        <p className="mt-1 text-sm text-gray-700">
+                          {application.address}
+                        </p>
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <p className="text-xs font-bold uppercase text-gray-400">
+                          Business Description
+                        </p>
+                        <p className="mt-1 text-sm leading-6 text-gray-700">
+                          {application.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    {application.status === "PENDING" ||
+                    !application.status ? (
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <button
+                          onClick={() =>
+                            handleApplicationAction(
+                              application._id,
+                              "approve"
+                            )
+                          }
+                          className="rounded-xl bg-green-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+                        >
+                          ✓ Approve Seller
+                        </button>
+
+                        <button
+                          onClick={() =>
+                            handleApplicationAction(
+                              application._id,
+                              "reject"
+                            )
+                          }
+                          className="rounded-xl bg-red-50 px-6 py-3 text-sm font-bold text-red-600 transition hover:bg-red-100"
+                        >
+                          ✕ Reject
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* SELLER DASHBOARD LINK */}
+        {user.role === "SELLER" && (
+          <section className="rounded-2xl bg-white p-8 shadow-sm">
+            <h2 className="text-2xl font-bold text-gray-900">
+              Seller Management
+            </h2>
+
+            <p className="mt-3 text-gray-500">
+              Manage your products and customer orders.
+            </p>
+
+            <button
+              onClick={handleRoleDashboard}
+              className="mt-6 rounded-xl bg-violet-600 px-7 py-3 font-bold text-white hover:bg-violet-700"
+            >
+              Open Seller Dashboard →
+            </button>
+          </section>
+        )}
+
+        {/* BUYER DASHBOARD */}
+        {user.role === "USER" && (
+          <section>
+            <h2 className="mb-6 text-2xl font-extrabold text-gray-900">
+              My Activities
+            </h2>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  title: "My Orders",
+                  description: "Track and manage your purchases.",
+                  icon: "📦",
+                  link: "/dashboard/orders",
+                },
+                {
+                  title: "My Reviews",
+                  description: "View your product reviews.",
+                  icon: "⭐",
+                  link: "/dashboard/reviews",
+                },
+                {
+                  title: "Saved Products",
+                  description: "Explore your favorite products.",
+                  icon: "❤️",
+                  link: "/dashboard/saved",
+                },
+                {
+                  title: "Account Settings",
+                  description: "Manage your account information.",
+                  icon: "⚙️",
+                  link: "/dashboard/settings",
+                },
+              ].map((item) => (
+                <Link
+                  href={item.link}
+                  key={item.title}
+                  className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-2xl">
+                    {item.icon}
+                  </div>
+
+                  <h3 className="mb-2 text-lg font-bold text-gray-900">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm leading-6 text-gray-500">
+                    {item.description}
+                  </p>
+
+                  <p className="mt-5 text-sm font-bold text-violet-600">
+                    Explore →
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+      </div>
+    </main>
+  );
+}

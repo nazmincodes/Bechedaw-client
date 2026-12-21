@@ -9,7 +9,7 @@ export default function Hero({ dark }: HeroProps) {
         className={`relative mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-[30px] px-7 py-16 md:grid-cols-2 md:px-14 md:py-20 ${
           dark
             ? "bg-gradient-to-br from-[#20213b] to-[#111322]"
-            : "bg-gradient-to-br from-[#e0d9f5] via-[#b9b4e3] to-[#8db1ef]"
+            : "bg-gradient-to-br from-[#ddd6f1] via-[#dbd9ef] to-[#d6e1f2]"
         }`}
       >
         {/* LEFT CONTENT */}

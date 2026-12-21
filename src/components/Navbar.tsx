@@ -19,16 +19,21 @@ type User = {
 export default function Navbar({ dark, setDark }: NavbarProps) {
   const router = useRouter();
 
-  const [user, setUser] = useState<User | null>(null);
-
-  // Get logged-in user
-  useEffect(() => {
+const [user, setUser] = useState<User | null>(() => {
+  if (typeof window !== "undefined") {
     const savedUser = localStorage.getItem("user");
 
     if (savedUser) {
-      setUser(JSON.parse(savedUser));
+      try {
+        return JSON.parse(savedUser);
+      } catch {
+        localStorage.removeItem("user");
+      }
     }
-  }, []);
+  }
+
+  return null;
+});
 
   // Logout
   const handleLogout = () => {
@@ -99,6 +104,13 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
               >
                 Hi, {user.name}
               </span>
+
+              <Link
+                href="/dashboard"
+                className="rounded-full bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+              >
+                Dashboard
+              </Link>
 
               <button
                 onClick={handleLogout}

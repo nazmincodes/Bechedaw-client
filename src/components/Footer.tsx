@@ -9,7 +9,7 @@ export default function Footer({ dark }: FooterProps) {
       className={`border-t ${
         dark
           ? "border-white/10 bg-[#0b0c16]"
-          : "border-gray-200 bg-white"
+          : "border-gray-200 bg-[#e0e0f8]"
       }`}
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-4">
