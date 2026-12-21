@@ -4,155 +4,439 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 type Product = {
-    _id: string;
-    title: string;
-    description: string;
-    price: number;
-    condition: string;
-    images: string[];
-    category: {
-        name: string;
-    };
-    seller: {
-        name: string;
-        profileImage?: string;
-    };
-    location: string;
+  _id: string;
+  title: string;
+  description: string;
+  price: number;
+  condition: string;
+  images: string[];
+  category: {
+    name: string;
+  };
+  seller: {
+    name: string;
+    profileImage?: string;
+  };
+  location: string;
 };
 
 export default function ProductDetailsPage() {
-    const params = useParams();
-    const router = useRouter();
+  const params = useParams();
+  const router = useRouter();
+  const id = params.id as string;
 
-    const id = params.id as string;
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    const [product, setProduct] = useState<Product | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [phone, setPhone] = useState("");
+  const [placingOrder, setPlacingOrder] = useState(false);
+  const [orderError, setOrderError] = useState("");
+  const [orderSuccess, setOrderSuccess] = useState(false);
 
-    useEffect(() => {
-        const fetchProduct = async () => {
-            try {
-                const response = await fetch(
-                    `http://localhost:5000/api/listings/${id}`
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Product not found");
-                }
-
-                setProduct(result.data);
-            } catch (err) {
-                setError(
-                    err instanceof Error ? err.message : "Something went wrong"
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProduct();
-    }, [id]);
-
-    if (loading) {
-        return (
-            <div className="flex min-h-screen items-center justify-center">
-                <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
-            </div>
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/listings/${id}`
         );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Product not found");
+        }
+
+        setProduct(result.data);
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Something went wrong"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id]);
+
+  const handlePlaceOrder = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push("/login");
+      return;
     }
 
-    if (error || !product) {
-        return (
-            <div className="flex min-h-screen flex-col items-center justify-center">
-                <h2 className="text-2xl font-bold">Product Not Found</h2>
-                <p className="mt-3 text-gray-500">{error}</p>
+    try {
+      setPlacingOrder(true);
+      setOrderError("");
 
-                <button
-                    onClick={() => router.push("/")}
-                    className="mt-6 rounded-xl bg-violet-600 px-6 py-3 font-bold text-white"
-                >
-                    Back to Home
-                </button>
-            </div>
-        );
+      const response = await fetch(
+        "http://localhost:5000/api/orders",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            listing: id,
+            deliveryAddress,
+            phone,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to place order");
+      }
+
+      setOrderSuccess(true);
+    } catch (err) {
+      setOrderError(
+        err instanceof Error ? err.message : "Something went wrong"
+      );
+    } finally {
+      setPlacingOrder(false);
     }
+  };
 
+  if (loading) {
     return (
-        <main className="min-h-screen bg-[#f5f5fc] px-5 py-12">
-            <div className="mx-auto max-w-6xl">
-                <button
-                    onClick={() => router.push("/")}
-                    className="mb-8 font-bold text-violet-600 hover:text-violet-800"
-                >
-                    ← Back to Home
-                </button>
-
-                <div className="grid gap-10 rounded-3xl bg-white p-6 shadow-lg md:grid-cols-2 md:p-10">
-                    {/* Product Image */}
-                    <div>
-                        <img
-                            src={
-                                product.images?.[0] ||
-                                "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800"
-                            }
-                            alt={product.title}
-                            onError={(e) => {
-                                e.currentTarget.src =
-                                    "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800";
-                            }}
-                            className="h-[350px] w-full rounded-2xl object-cover md:h-[450px]"
-                        />
-                    </div>
-
-                    {/* Product Information */}
-                    <div className="flex flex-col justify-center">
-                        <span className="w-fit rounded-full bg-violet-100 px-4 py-2 text-sm font-bold text-violet-700">
-                            {product.condition}
-                        </span>
-
-                        <p className="mt-5 text-sm font-bold uppercase tracking-wider text-violet-600">
-                            {product.category?.name || "General"}
-                        </p>
-
-                        <h1 className="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">
-                            {product.title}
-                        </h1>
-
-                        <p className="mt-5 text-3xl font-extrabold text-violet-600">
-                            ৳ {product.price.toLocaleString("en-BD")}
-                        </p>
-
-                        <div className="my-7 border-t border-gray-200" />
-
-                        <h3 className="text-lg font-bold text-gray-900">
-                            Product Description
-                        </h3>
-
-                        <p className="mt-3 leading-7 text-gray-600">
-                            {product.description}
-                        </p>
-
-                        <div className="my-7 border-t border-gray-200" />
-
-                        <div>
-                            <h3 className="font-bold text-gray-900">
-                                Seller Information
-                            </h3>
-
-                            <p className="mt-3 text-gray-600">
-                                Name: {product.seller?.name || "Seller"}
-                            </p>
-
-                            <p className="mt-2 text-gray-600">
-                                Location: {product.location}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f7fc]">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
+      </div>
     );
+  }
+
+  if (error || !product) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7fc]">
+        <h2 className="text-3xl font-bold text-gray-900">
+          Product Not Found
+        </h2>
+        <p className="mt-3 text-gray-500">{error}</p>
+        <button
+          onClick={() => router.push("/")}
+          className="mt-6 rounded-xl bg-violet-600 px-7 py-3 font-bold text-white"
+        >
+          Back to Home
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-[#f7f7fc] pb-20">
+
+      {/* Top Navigation */}
+      <div className="border-b border-gray-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
+          <button
+            onClick={() => router.push("/")}
+            className="text-xl font-extrabold tracking-tight text-violet-700"
+          >
+            Bechedaw<span className="text-gray-900">.</span>
+          </button>
+
+          <button
+            onClick={() => router.push("/")}
+            className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-bold text-gray-700 transition hover:border-violet-500 hover:text-violet-600"
+          >
+            ← Back to Shop
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-5 pt-10">
+
+        {/* Breadcrumb */}
+        <div className="mb-7 text-sm text-gray-500">
+          Home <span className="mx-2">/</span>
+          Products <span className="mx-2">/</span>
+          <span className="font-semibold text-violet-600">
+            {product.title}
+          </span>
+        </div>
+
+        {/* Product Section */}
+        <div className="grid gap-8 lg:grid-cols-2">
+
+          {/* Product Image */}
+          <div className="overflow-hidden rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src={
+                  product.images?.[0] ||
+                  "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800"
+                }
+                alt={product.title}
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800";
+                }}
+                className="h-[350px] w-full object-cover transition duration-500 hover:scale-105 sm:h-[480px]"
+              />
+
+              <span className="absolute left-5 top-5 rounded-full bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-lg">
+                {product.condition}
+              </span>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between px-2">
+              <p className="text-sm text-gray-500">
+                <span className="mr-2">📍</span>
+                {product.location}
+              </p>
+
+              <span className="text-xs font-semibold text-green-600">
+                ● Available
+              </span>
+            </div>
+          </div>
+
+          {/* Product Information */}
+          <div className="flex flex-col justify-center rounded-3xl border border-gray-100 bg-white p-7 shadow-sm sm:p-10">
+
+            <div className="flex items-center justify-between">
+              <span className="rounded-full bg-violet-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-violet-700">
+                {product.category?.name || "General"}
+              </span>
+
+              <span className="text-xs font-semibold text-gray-400">
+                Pre-Owned Product
+              </span>
+            </div>
+
+            <h1 className="mt-7 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
+              {product.title}
+            </h1>
+
+            <p className="mt-5 text-3xl font-extrabold text-violet-600">
+              ৳ {product.price.toLocaleString("en-BD")}
+            </p>
+
+            <div className="my-7 border-t border-gray-100" />
+
+            <h3 className="text-lg font-bold text-gray-900">
+              Product Description
+            </h3>
+
+            <p className="mt-3 whitespace-pre-line leading-8 text-gray-500">
+              {product.description}
+            </p>
+
+            {/* Seller Card */}
+            <div className="mt-8 rounded-2xl bg-[#f7f6ff] p-5">
+              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-gray-400">
+                Seller Information
+              </p>
+
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-100 text-xl">
+                  👤
+                </div>
+
+                <div>
+                  <h4 className="font-bold text-gray-900">
+                    {product.seller?.name || "Seller"}
+                  </h4>
+                  <p className="mt-1 text-xs text-gray-500">
+                    Verified Marketplace Seller
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Order Section - Full Width */}
+        <section className="mt-10 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+
+          <div className="border-b border-gray-100 bg-gradient-to-r from-violet-700 to-indigo-600 px-7 py-7 sm:px-10">
+            <p className="text-sm font-semibold text-violet-200">
+              READY TO BUY?
+            </p>
+
+            <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+              Place Your Order
+            </h2>
+
+            <p className="mt-2 text-sm text-violet-100">
+              Provide your delivery details to order this product.
+            </p>
+          </div>
+
+          <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-3">
+
+            {/* Order Form */}
+            <div className="lg:col-span-2">
+
+              {orderSuccess ? (
+                <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-green-200 bg-green-50 p-10 text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">
+                    ✓
+                  </div>
+
+                  <h3 className="mt-5 text-2xl font-extrabold text-green-700">
+                    Order Placed Successfully!
+                  </h3>
+
+                  <p className="mt-3 text-sm text-green-600">
+                    Your order has been submitted successfully.
+                  </p>
+
+                  <button
+                    onClick={() => router.push("/dashboard/orders")}
+                    className="mt-7 rounded-xl bg-green-600 px-8 py-3 font-bold text-white transition hover:bg-green-700"
+                  >
+                    View My Orders →
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handlePlaceOrder}>
+
+                  <h3 className="text-xl font-extrabold text-gray-900">
+                    Delivery Information
+                  </h3>
+
+                  <p className="mt-2 text-sm text-gray-500">
+                    Where should we deliver your product?
+                  </p>
+
+                  {orderError && (
+                    <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+                      {orderError}
+                    </div>
+                  )}
+
+                  <div className="mt-7 grid gap-6 sm:grid-cols-2">
+
+                    <div className="sm:col-span-2">
+                      <label className="mb-2 block text-sm font-bold text-gray-700">
+                        Delivery Address
+                      </label>
+
+                      <textarea
+                        required
+                        value={deliveryAddress}
+                        onChange={(e) =>
+                          setDeliveryAddress(e.target.value)
+                        }
+                        placeholder="House, Road, Area, City..."
+                        rows={4}
+                        className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm text-gray-800 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="mb-2 block text-sm font-bold text-gray-700">
+                        Phone Number
+                      </label>
+
+                      <input
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="01XXXXXXXXX"
+                        className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm text-gray-800 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                      />
+                    </div>
+
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={placingOrder}
+                    className="mt-8 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-4 text-base font-extrabold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {placingOrder ? "Placing Your Order..." : "Buy Now →"}
+                  </button>
+
+                </form>
+              )}
+            </div>
+
+            {/* Order Summary */}
+            <div className="h-fit rounded-2xl border border-violet-100 bg-[#f8f7ff] p-6">
+
+              <h3 className="text-lg font-extrabold text-gray-900">
+                Order Summary
+              </h3>
+
+              <div className="mt-6 flex items-center gap-4">
+                <img
+                  src={
+                    product.images?.[0] ||
+                    "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200"
+                  }
+                  alt={product.title}
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200";
+                  }}
+                  className="h-16 w-16 rounded-xl object-cover"
+                />
+
+                <div className="min-w-0">
+                  <h4 className="truncate text-sm font-bold text-gray-900">
+                    {product.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-gray-500">
+                    {product.condition}
+                  </p>
+                </div>
+              </div>
+
+              <div className="my-6 border-t border-dashed border-violet-200" />
+
+              <div className="flex justify-between text-sm text-gray-500">
+                <span>Product Price</span>
+                <span className="font-semibold text-gray-800">
+                  ৳ {product.price.toLocaleString("en-BD")}
+                </span>
+              </div>
+
+              <div className="mt-4 flex justify-between text-sm text-gray-500">
+                <span>Delivery Charge</span>
+                <span className="font-semibold text-green-600">
+                  Not included
+                </span>
+              </div>
+
+              <div className="my-6 border-t border-dashed border-violet-200" />
+
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-gray-900">
+                  Total Amount
+                </span>
+
+                <span className="text-2xl font-extrabold text-violet-600">
+                  ৳ {product.price.toLocaleString("en-BD")}
+                </span>
+              </div>
+
+              <div className="mt-6 rounded-xl bg-white p-4">
+                <p className="text-xs leading-6 text-gray-500">
+                  🔒 Your order information will be securely submitted to our marketplace.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  );
 }
