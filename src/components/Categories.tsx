@@ -37,6 +37,18 @@ const categories: Category[] = [
       "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600",
     count: "Explore Sports",
   },
+  {
+    name: "Vehicles",
+    image:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
+    count: "Explore Vehicles",
+  },
+  {
+    name: "Books",
+    image:
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600",
+    count: "Explore Books",
+  },
 ];
 
 export default function Categories({
@@ -81,8 +93,8 @@ export default function Categories({
               });
             }}
             className={`group relative h-64 cursor-pointer overflow-hidden rounded-2xl ${selectedCategory === category._id && category._id
-                ? "ring-4 ring-violet-600"
-                : ""
+              ? "ring-4 ring-violet-600"
+              : ""
               }`}
           >
             <img
