@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -36,11 +37,6 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [appLoading, setAppLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const token =
-    typeof window !== "undefined"
-      ? localStorage.getItem("token")
-      : null;
 
   const fetchApplications = async (authToken: string) => {
     try {
@@ -96,7 +92,7 @@ export default function DashboardPage() {
 
         const result = await response.json();
 
-        if (response.status === 401) {
+        if (response.status === 401 || response.status === 403) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           router.push("/login");
@@ -104,7 +100,9 @@ export default function DashboardPage() {
         }
 
         if (!response.ok) {
-          throw new Error(result.message || "Failed to load profile.");
+          throw new Error(
+            result.message || "Failed to load profile."
+          );
         }
 
         const profile = result.data;
@@ -140,6 +138,12 @@ export default function DashboardPage() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     router.push("/");
+  };
+
+  const handleRoleDashboard = () => {
+    if (user?.role === "SELLER") {
+      router.push("/seller/dashboard");
+    }
   };
 
   const handleApplicationAction = async (
@@ -218,19 +222,16 @@ export default function DashboardPage() {
     );
   }
 
-  const handleRoleDashboard = () => {
-    if (user.role === "SELLER") {
-      router.push("/seller/dashboard");
-    }
-  };
-
   return (
     <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="text-2xl font-extrabold text-gray-900">
+          <Link
+            href="/"
+            className="text-2xl font-extrabold text-gray-900"
+          >
             Beche<span className="text-violet-600">daw.</span>
           </Link>
 
@@ -282,7 +283,9 @@ export default function DashboardPage() {
                 {user.name}
               </h3>
 
-              <p className="text-sm text-gray-500">{user.email}</p>
+              <p className="text-sm text-gray-500">
+                {user.email}
+              </p>
 
               <span className="mt-2 inline-block rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-700">
                 {user.role}
@@ -294,7 +297,130 @@ export default function DashboardPage() {
         {/* ADMIN DASHBOARD */}
         {user.role === "ADMIN" && (
           <section>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+
+            <h2 className="mb-6 text-2xl font-extrabold text-gray-900">
+              Admin Management
+            </h2>
+
+            {/* ADMIN MANAGEMENT CARDS */}
+            <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+
+              {/* User Management */}
+              <Link
+                href="/admin/users"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl transition group-hover:bg-blue-600">
+                  👥
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  User Management
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Manage buyers, sellers, account status and verification.
+                </p>
+
+                <p className="mt-5 font-bold text-blue-600">
+                  Manage Users →
+                </p>
+              </Link>
+
+              {/* Listing Management */}
+              <Link
+                href="/admin/listings"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-3xl transition group-hover:bg-violet-600">
+                  📦
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Listing Management
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Review, approve and manage all product listings.
+                </p>
+
+                <p className="mt-5 font-bold text-violet-600">
+                  Manage Listings →
+                </p>
+              </Link>
+
+              {/* Seller Applications */}
+              <a
+                href="#seller-applications"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-3xl transition group-hover:bg-green-600">
+                  🏪
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Seller Applications
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Review and approve new seller registration requests.
+                </p>
+
+                <p className="mt-5 font-bold text-green-600">
+                  View Applications →
+                </p>
+              </a>
+
+              {/* Analytics */}
+              <Link
+                href="/admin/analytics"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-3xl transition group-hover:bg-orange-600">
+                  📊
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Platform Analytics
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Monitor users, listings, orders and marketplace revenue.
+                </p>
+
+                <p className="mt-5 font-bold text-orange-600">
+                  View Analytics →
+                </p>
+              </Link>
+
+              {/* Transaction Management */}
+              <Link
+                href="/admin/transactions"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-3xl transition group-hover:bg-indigo-600">
+                  💳
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Transaction Management
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  View and monitor all marketplace payment transactions.
+                </p>
+
+                <p className="mt-5 font-bold text-indigo-600">
+                  Manage Transactions →
+                </p>
+              </Link>
+            </div>
+
+            {/* SELLER APPLICATIONS SECTION */}
+            <div
+              id="seller-applications"
+              className="mb-6 flex flex-wrap items-center justify-between gap-3"
+            >
               <div>
                 <h2 className="text-2xl font-extrabold text-gray-900">
                   Seller Applications
@@ -306,7 +432,11 @@ export default function DashboardPage() {
               </div>
 
               <button
-                onClick={() => fetchApplications(token || "")}
+                onClick={() =>
+                  fetchApplications(
+                    localStorage.getItem("token") || ""
+                  )
+                }
                 className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white hover:bg-violet-700"
               >
                 Refresh
@@ -359,10 +489,12 @@ export default function DashboardPage() {
                     </div>
 
                     <div className="mt-5 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
+
                       <div>
                         <p className="text-xs font-bold uppercase text-gray-400">
                           Phone
                         </p>
+
                         <p className="mt-1 text-sm text-gray-700">
                           {application.phone}
                         </p>
@@ -372,6 +504,7 @@ export default function DashboardPage() {
                         <p className="text-xs font-bold uppercase text-gray-400">
                           Address
                         </p>
+
                         <p className="mt-1 text-sm text-gray-700">
                           {application.address}
                         </p>
@@ -381,15 +514,18 @@ export default function DashboardPage() {
                         <p className="text-xs font-bold uppercase text-gray-400">
                           Business Description
                         </p>
+
                         <p className="mt-1 text-sm leading-6 text-gray-700">
                           {application.description}
                         </p>
                       </div>
+
                     </div>
 
                     {application.status === "PENDING" ||
-                    !application.status ? (
+                      !application.status ? (
                       <div className="mt-6 flex flex-wrap gap-3">
+
                         <button
                           onClick={() =>
                             handleApplicationAction(
@@ -413,12 +549,15 @@ export default function DashboardPage() {
                         >
                           ✕ Reject
                         </button>
+
                       </div>
                     ) : null}
+
                   </div>
                 ))}
               </div>
             )}
+
           </section>
         )}
 
@@ -450,6 +589,7 @@ export default function DashboardPage() {
             </h2>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
               {[
                 {
                   title: "My Orders",
@@ -468,12 +608,6 @@ export default function DashboardPage() {
                   description: "Explore your favorite products.",
                   icon: "❤️",
                   link: "/dashboard/saved",
-                },
-                {
-                  title: "Account Settings",
-                  description: "Manage your account information.",
-                  icon: "⚙️",
-                  link: "/dashboard/settings",
                 },
               ].map((item) => (
                 <Link
@@ -498,6 +632,7 @@ export default function DashboardPage() {
                   </p>
                 </Link>
               ))}
+
             </div>
           </section>
         )}
