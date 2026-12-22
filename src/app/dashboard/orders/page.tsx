@@ -26,6 +26,7 @@ export default function MyOrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [payingId, setPayingId] = useState("");
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -73,6 +74,60 @@ export default function MyOrdersPage() {
 
     fetchOrders();
   }, [router]);
+
+  // Start SSLCommerz Payment
+  const handlePayment = async (orderId: string) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+
+    setPayingId(orderId);
+    setError("");
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/payments/sslcommerz/initiate",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            orderId,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Payment initialization failed."
+        );
+      }
+
+      const gatewayUrl = result.data?.gatewayUrl;
+
+      if (!gatewayUrl) {
+        throw new Error("Payment Gateway URL not found.");
+      }
+
+      // Redirect to SSLCommerz
+      window.location.href = gatewayUrl;
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Payment failed to start."
+      );
+
+      setPayingId("");
+    }
+  };
 
   const getStatusStyle = (status: string) => {
     switch (status) {
@@ -173,6 +228,7 @@ export default function MyOrdersPage() {
                 key={order._id}
                 className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md"
               >
+                {/* Order Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
                   <div>
                     <p className="text-xs text-gray-400">
@@ -189,6 +245,7 @@ export default function MyOrdersPage() {
                   </p>
                 </div>
 
+                {/* Product Information */}
                 <div className="flex flex-wrap items-center gap-5 py-5">
                   {order.listing?.images?.[0] ? (
                     <img
@@ -217,6 +274,7 @@ export default function MyOrdersPage() {
                   </div>
                 </div>
 
+                {/* Status Information */}
                 <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-4">
                   <div>
                     <p className="mb-2 text-xs text-gray-400">
@@ -246,6 +304,22 @@ export default function MyOrdersPage() {
                     </span>
                   </div>
                 </div>
+
+                {/* Pay Now Button */}
+                {order.paymentStatus !== "PAID" &&
+                  order.orderStatus !== "CANCELLED" && (
+                    <div className="mt-5 border-t border-gray-100 pt-5">
+                      <button
+                        onClick={() => handlePayment(order._id)}
+                        disabled={payingId === order._id}
+                        className="rounded-xl bg-gradient-to-r from-violet-600 to-indigo-700 px-7 py-3 font-bold text-white shadow-md transition hover:from-violet-700 hover:to-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {payingId === order._id
+                          ? "Connecting to Payment Gateway..."
+                          : "💳 Pay Now"}
+                      </button>
+                    </div>
+                  )}
               </div>
             ))}
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
+
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -14,7 +15,7 @@ type Listing = {
   status: string;
 };
 
-export default function EditListingPage() {
+function EditListingContent() {
   const params = useParams();
   const router = useRouter();
 
@@ -266,5 +267,21 @@ export default function EditListingPage() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function EditListingPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-gray-50">
+          <p className="font-semibold text-violet-600">
+            Loading Product...
+          </p>
+        </div>
+      }
+    >
+      <EditListingContent />
+    </Suspense>
   );
 }

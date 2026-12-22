@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 type Product = {
@@ -20,7 +20,7 @@ type Product = {
   location: string;
 };
 
-export default function ProductDetailsPage() {
+function ProductDetailsContent() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
@@ -438,5 +438,19 @@ export default function ProductDetailsPage() {
 
       </div>
     </main>
+  );
+}
+
+export default function ProductDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[#f7f7fc]">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
+        </div>
+      }
+    >
+      <ProductDetailsContent />
+    </Suspense>
   );
 }
