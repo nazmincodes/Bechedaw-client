@@ -48,10 +48,24 @@ export default function LoginPage() {
       if (!token) {
         throw new Error("Login successful, but token was not found.");
       }
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(result.user));
+      const user = result.user || result.data?.user;
 
-      router.push("/");
+      if (!user) {
+        throw new Error("User information was not found.");
+      }
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      router.refresh();
+
+      if (user.role === "ADMIN") {
+        router.replace("/dashboard");
+      } else if (user.role === "SELLER") {
+        router.replace("/seller/dashboard");
+      } else {
+        router.replace("/dashboard");
+      }
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
