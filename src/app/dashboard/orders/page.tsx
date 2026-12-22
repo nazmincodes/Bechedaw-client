@@ -117,7 +117,7 @@ export default function MyOrdersPage() {
       }
 
       // Redirect to SSLCommerz
-      window.location.href = gatewayUrl;
+      window.location.assign(gatewayUrl);
     } catch (error) {
       setError(
         error instanceof Error
@@ -208,7 +208,7 @@ export default function MyOrdersPage() {
             </h2>
 
             <p className="mb-7 text-gray-500">
-              You haven't purchased anything yet. Explore our marketplace
+              You haven&apos;t purchased anything yet. Explore our marketplace
               and find something you love.
             </p>
 
