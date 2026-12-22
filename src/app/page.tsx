@@ -5,7 +5,6 @@ import { useEffect, useState, type FormEvent } from "react";
 // Components
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Categories from "@/components/Categories";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import SellerSection from "@/components/SellerSection";
 import Footer from "@/components/Footer";
@@ -47,6 +46,7 @@ export default function Home() {
   const [condition, setCondition] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [location, setLocation] = useState("");
   const [sort, setSort] = useState("");
 
   // Pagination
@@ -70,6 +70,7 @@ export default function Home() {
         if (condition) params.set("condition", condition);
         if (minPrice) params.set("minPrice", minPrice);
         if (maxPrice) params.set("maxPrice", maxPrice);
+        if (location) params.set("location", location);
         if (sort) params.set("sort", sort);
 
         params.set("page", String(currentPage));
@@ -137,6 +138,17 @@ export default function Home() {
     setCurrentPage(1);
   };
 
+  // Category List
+  const categories = [
+    { name: "All categories", id: "" },
+    { name: "Electronics", id: "6b23949112816eaa81a8c1f7" },
+    { name: "Fashion", id: "6b2a90200f601e8ac2a8b4b3" },
+    { name: "Home & Living", id: "6b2a902b0f601e8ac2a8b4b4" },
+    { name: "Sports", id: "6b2a903c0f601e8ac2a8b4b6" },
+    { name: "Vehicles", id: "6b2a90330f601e8ac2a8b4b5" },
+    { name: "Books", id: "6b2a90440f601e8ac2a8b4b7" },
+  ];
+
   return (
     <main
       className={`min-h-screen transition-colors duration-300 ${
@@ -179,16 +191,6 @@ export default function Home() {
           </button>
         </form>
       </section>
-
-      {/* CATEGORIES */}
-      <Categories
-        dark={dark}
-        selectedCategory={selectedCategory}
-        setSelectedCategory={(value) => {
-          setSelectedCategory(value);
-          setCurrentPage(1);
-        }}
-      />
 
       {/* ADVANCED FILTERS */}
       <section className="mx-auto max-w-7xl px-5 pt-8">
@@ -273,6 +275,23 @@ export default function Home() {
                 className="w-full rounded-xl border border-gray-200 bg-transparent px-4 py-3 text-sm outline-none"
               />
             </div>
+            {/* LOCATION FILTER */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Location
+              </label>
+
+              <input
+                type="text"
+                value={location}
+                onChange={(e) => {
+                  setLocation(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="Enter city or area"
+                className="w-full rounded-xl border border-gray-200 bg-transparent px-4 py-3 text-sm outline-none"
+              />
+            </div>
 
             {/* SORT */}
             <div>
@@ -291,9 +310,35 @@ export default function Home() {
                 <option value="">Newest First</option>
                 <option value="price_asc">Price: Low to High</option>
                 <option value="price_desc">Price: High to Low</option>
+                <option value="popular">Most Popular</option>
               </select>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* CATEGORY FILTER */}
+      <section className="mx-auto max-w-7xl px-5 pb-2 pt-4">
+        <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
+          {categories.map((category) => (
+            <button
+              key={category.name}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(category.id);
+                setCurrentPage(1);
+              }}
+              className={`shrink-0 rounded-full border px-5 py-3 text-sm font-medium transition-all duration-200 ${
+                selectedCategory === category.id
+                  ? "border-violet-600 bg-violet-600 text-white shadow-sm"
+                  : dark
+                    ? "border-gray-700 bg-[#202135] text-gray-300 hover:border-violet-500 hover:text-violet-400"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700"
+              }`}
+            >
+              {category.name}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -356,3 +401,4 @@ export default function Home() {
     </main>
   );
 }
+

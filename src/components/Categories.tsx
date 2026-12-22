@@ -21,30 +21,35 @@ const categories: Category[] = [
   },
   {
     name: "Fashion",
+    _id: "6b2a90200f601e8ac2a8b4b3",
     image:
       "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600",
     count: "Explore Fashion",
   },
   {
     name: "Home & Living",
+    _id: "6b2a902b0f601e8ac2a8b4b4",
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600",
     count: "Explore Home Products",
   },
   {
     name: "Sports",
+    _id: "6b2a903c0f601e8ac2a8b4b6",
     image:
       "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600",
     count: "Explore Sports",
   },
   {
     name: "Vehicles",
+    _id: "6b2a90330f601e8ac2a8b4b5",
     image:
       "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600",
     count: "Explore Vehicles",
   },
   {
     name: "Books",
+    _id: "6b2a90440f601e8ac2a8b4b7",
     image:
       "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600",
     count: "Explore Books",
@@ -81,7 +86,7 @@ export default function Categories({
         </a>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {categories.map((category) => (
           <div
             key={category.name}
