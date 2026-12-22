@@ -27,6 +27,47 @@ type Analytics = {
     total: number;
     currency: string;
   };
+  advancedAnalytics: {
+    monthlyRevenue: {
+      _id: string;
+      totalSales: number;
+      totalRevenue: number;
+    }[];
+    orderStatusDistribution: {
+      _id: string;
+      total: number;
+    }[];
+    popularCategories: {
+      categoryId: string;
+      categoryName: string;
+      totalListings: number;
+    }[];
+    sellerAnalytics: {
+      _id: string;
+      name: string;
+      email: string;
+      totalListings: number;
+      totalOrders: number;
+      totalRevenue: number;
+    }[];
+    sellerApplicationTrends: {
+      _id: string;
+      totalApplications: number;
+      pending: number;
+      approved: number;
+      rejected: number;
+    }[];
+  };
+};
+
+const formatMonth = (month: string) => {
+  const [year, monthNumber] = month.split("-");
+  const date = new Date(Number(year), Number(monthNumber) - 1);
+
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
 };
 
 export default function AdminAnalyticsPage() {
@@ -101,6 +142,8 @@ export default function AdminAnalyticsPage() {
     );
   }
 
+  const advanced = data.advancedAnalytics;
+
   const cards = [
     {
       title: "Total Users",
@@ -127,6 +170,32 @@ export default function AdminAnalyticsPage() {
       color: "bg-orange-100 text-orange-700",
     },
   ];
+
+  const maxRevenue = Math.max(
+    ...advanced.monthlyRevenue.map((item) => item.totalRevenue),
+    1
+  );
+
+  const maxApplications = Math.max(
+    ...advanced.sellerApplicationTrends.map(
+      (item) => item.totalApplications
+    ),
+    1
+  );
+
+  const maxCategoryListings = Math.max(
+    ...advanced.popularCategories.map((item) => item.totalListings),
+    1
+  );
+
+  const statusColors: Record<string, string> = {
+    PENDING: "bg-amber-500",
+    CONFIRMED: "bg-blue-500",
+    SHIPPED: "bg-indigo-500",
+    DELIVERED: "bg-green-500",
+    CANCELLED: "bg-red-500",
+    REFUNDED: "bg-gray-500",
+  };
 
   return (
     <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
@@ -274,6 +343,289 @@ export default function AdminAnalyticsPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 1. Monthly Revenue and Sales Trends */}
+        <section className="mt-7 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
+          <div className="mb-6">
+            <h2 className="text-xl font-extrabold text-gray-900">
+              Monthly Revenue & Sales Trends
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              Monthly successfully paid orders and revenue.
+            </p>
+          </div>
+
+          {advanced.monthlyRevenue.length === 0 ? (
+            <p className="py-8 text-center text-gray-400">
+              No paid sales data available yet.
+            </p>
+          ) : (
+            <div className="space-y-6">
+              {advanced.monthlyRevenue.map((item) => (
+                <div key={item._id}>
+                  <div className="mb-2 flex flex-wrap justify-between gap-2">
+                    <span className="font-bold text-gray-700">
+                      {formatMonth(item._id)}
+                    </span>
+
+                    <span className="text-sm font-semibold text-violet-700">
+                      BDT {item.totalRevenue.toLocaleString()} · {item.totalSales} sales
+                    </span>
+                  </div>
+
+                  <div className="h-4 overflow-hidden rounded-full bg-gray-100">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-600"
+                      style={{
+                        width: `${Math.max(
+                          (item.totalRevenue / maxRevenue) * 100,
+                          2
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* 2. Order Status Distribution */}
+        <section className="mt-7 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
+          <h2 className="mb-2 text-xl font-extrabold text-gray-900">
+            Order Status Distribution
+          </h2>
+
+          <p className="mb-6 text-sm text-gray-500">
+            Breakdown of orders by their current status.
+          </p>
+
+          {advanced.orderStatusDistribution.length === 0 ? (
+            <p className="py-8 text-center text-gray-400">
+              No order data available.
+            </p>
+          ) : (
+            <div className="space-y-5">
+              {advanced.orderStatusDistribution.map((item) => {
+                const percentage =
+                  data.orders.total > 0
+                    ? (item.total / data.orders.total) * 100
+                    : 0;
+
+                return (
+                  <div key={item._id}>
+                    <div className="mb-2 flex justify-between">
+                      <span className="font-bold text-gray-700">
+                        {item._id}
+                      </span>
+
+                      <span className="text-sm font-bold text-gray-600">
+                        {item.total} ({percentage.toFixed(1)}%)
+                      </span>
+                    </div>
+
+                    <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                      <div
+                        className={`h-full rounded-full ${
+                          statusColors[item._id] || "bg-violet-500"
+                        }`}
+                        style={{ width: `${percentage}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* 3. Popular Categories */}
+        <section className="mt-7 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
+          <h2 className="mb-2 text-xl font-extrabold text-gray-900">
+            Popular Categories
+          </h2>
+
+          <p className="mb-6 text-sm text-gray-500">
+            Categories ranked by approved product listings.
+          </p>
+
+          {advanced.popularCategories.length === 0 ? (
+            <p className="py-8 text-center text-gray-400">
+              No category data available.
+            </p>
+          ) : (
+            <div className="space-y-5">
+              {advanced.popularCategories.map((item, index) => (
+                <div key={item.categoryId}>
+                  <div className="mb-2 flex justify-between gap-3">
+                    <span className="font-semibold text-gray-700">
+                      {index + 1}. {item.categoryName}
+                    </span>
+
+                    <span className="font-bold text-violet-700">
+                      {item.totalListings} listings
+                    </span>
+                  </div>
+
+                  <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-500"
+                      style={{
+                        width: `${
+                          (item.totalListings / maxCategoryListings) * 100
+                        }%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* 4. Seller Performance */}
+        <section className="mt-7 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div className="p-7">
+            <h2 className="text-xl font-extrabold text-gray-900">
+              Seller Performance
+            </h2>
+
+            <p className="mt-1 text-sm text-gray-500">
+              Listings, orders and revenue generated by each seller.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[750px] text-left">
+              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                <tr>
+                  <th className="px-6 py-4">Seller</th>
+                  <th className="px-6 py-4">Listings</th>
+                  <th className="px-6 py-4">Orders</th>
+                  <th className="px-6 py-4">Revenue</th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-gray-100">
+                {advanced.sellerAnalytics.map((seller) => (
+                  <tr key={seller._id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4">
+                      <p className="font-bold text-gray-900">
+                        {seller.name}
+                      </p>
+
+                      <p className="text-sm text-gray-500">
+                        {seller.email}
+                      </p>
+                    </td>
+
+                    <td className="px-6 py-4 font-semibold text-gray-700">
+                      {seller.totalListings}
+                    </td>
+
+                    <td className="px-6 py-4 font-semibold text-gray-700">
+                      {seller.totalOrders}
+                    </td>
+
+                    <td className="px-6 py-4 font-bold text-green-600">
+                      BDT {seller.totalRevenue.toLocaleString()}
+                    </td>
+                  </tr>
+                ))}
+
+                {advanced.sellerAnalytics.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={4}
+                      className="px-6 py-8 text-center text-gray-400"
+                    >
+                      No seller data available.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 5. Seller Application Trends */}
+        <section className="mt-7 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
+          <h2 className="mb-2 text-xl font-extrabold text-gray-900">
+            Seller Application Trends
+          </h2>
+
+          <p className="mb-6 text-sm text-gray-500">
+            Monthly seller applications and their approval status.
+          </p>
+
+          {advanced.sellerApplicationTrends.length === 0 ? (
+            <p className="py-8 text-center text-gray-400">
+              No seller application data available.
+            </p>
+          ) : (
+            <div className="space-y-6">
+              {advanced.sellerApplicationTrends.map((item) => (
+                <div
+                  key={item._id}
+                  className="rounded-xl bg-gray-50 p-5"
+                >
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-extrabold text-gray-900">
+                      {formatMonth(item._id)}
+                    </h3>
+
+                    <span className="text-sm font-bold text-violet-700">
+                      {item.totalApplications} Applications
+                    </span>
+                  </div>
+
+                  <div className="flex h-4 overflow-hidden rounded-full bg-gray-200">
+                    <div
+                      className="bg-green-500"
+                      style={{
+                        width: `${
+                          (item.approved / maxApplications) * 100
+                        }%`,
+                      }}
+                    />
+
+                    <div
+                      className="bg-amber-500"
+                      style={{
+                        width: `${
+                          (item.pending / maxApplications) * 100
+                        }%`,
+                      }}
+                    />
+
+                    <div
+                      className="bg-red-500"
+                      style={{
+                        width: `${
+                          (item.rejected / maxApplications) * 100
+                        }%`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+                    <span className="text-green-600">
+                      Approved: {item.approved}
+                    </span>
+
+                    <span className="text-amber-600">
+                      Pending: {item.pending}
+                    </span>
+
+                    <span className="text-red-600">
+                      Rejected: {item.rejected}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Bottom Dashboard Button */}
