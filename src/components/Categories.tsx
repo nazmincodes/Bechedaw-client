@@ -57,9 +57,8 @@ export default function Categories({
           </h2>
 
           <p
-            className={`mt-3 text-sm ${
-              dark ? "text-gray-400" : "text-gray-500"
-            }`}
+            className={`mt-3 text-sm ${dark ? "text-gray-400" : "text-gray-500"
+              }`}
           >
             Find exactly what you need.
           </p>
@@ -81,11 +80,10 @@ export default function Categories({
                 behavior: "smooth",
               });
             }}
-            className={`group relative h-64 cursor-pointer overflow-hidden rounded-2xl ${
-              selectedCategory === category._id && category._id
+            className={`group relative h-64 cursor-pointer overflow-hidden rounded-2xl ${selectedCategory === category._id && category._id
                 ? "ring-4 ring-violet-600"
                 : ""
-            }`}
+              }`}
           >
             <img
               src={category.image}
@@ -108,7 +106,13 @@ export default function Categories({
 
       <div className="mt-6 flex justify-center">
         <button
-          onClick={() => setSelectedCategory("")}
+          onClick={() => {
+            setSelectedCategory("");
+
+            document.getElementById("products")?.scrollIntoView({
+              behavior: "smooth",
+            });
+          }}
           className="rounded-full bg-purple-600 px-6 py-3 text-white transition hover:bg-purple-700"
         >
           View All Products
