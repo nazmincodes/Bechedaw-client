@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AIChatbot from "@/components/AIChatbot";
+import GoogleProvider from "@/components/GoogleProvider";
 
 export const metadata: Metadata = {
   title: "Bechedaw | Community Buy & Sell Marketplace",
@@ -16,8 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col font-sans">
-        {children}
-        <AIChatbot />
+        <GoogleProvider>
+          {children}
+          <AIChatbot />
+        </GoogleProvider>
       </body>
     </html>
   );

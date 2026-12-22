@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GoogleLogin } from "@react-oauth/google";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,6 +13,18 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const redirectUser = (user: any) => {
+    window.dispatchEvent(new Event("auth-change"));
+
+    if (user.role === "ADMIN") {
+      router.replace("/dashboard");
+    } else if (user.role === "SELLER") {
+      router.replace("/seller/dashboard");
+    } else {
+      router.replace("/dashboard");
+    }
+  };
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,10 +40,7 @@ export default function LoginPage() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
+          body: JSON.stringify({ email, password }),
         }
       );
 
@@ -45,33 +55,66 @@ export default function LoginPage() {
         result.data?.token ||
         result.data?.accessToken;
 
-      if (!token) {
-        throw new Error("Login successful, but token was not found.");
-      }
       const user = result.user || result.data?.user;
 
-      if (!user) {
-        throw new Error("User information was not found.");
+      if (!token || !user) {
+        throw new Error("Login information was not found.");
       }
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
-      window.dispatchEvent(new Event("auth-change"));
-      router.refresh();
 
-      if (user.role === "ADMIN") {
-        router.replace("/dashboard");
-      } else if (user.role === "SELLER") {
-        router.replace("/seller/dashboard");
-      } else {
-        router.replace("/dashboard");
-      }
+      redirectUser(user);
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Something went wrong. Please try again.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credential: string) => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await fetch(
+        "http://localhost:5000/api/auth/google",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ credential }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Google login failed.");
       }
+
+      const token = result.token;
+      const user = result.user;
+
+      if (!token || !user) {
+        throw new Error("Google login information was not found.");
+      }
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      redirectUser(user);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Google login failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -79,12 +122,10 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f5f6ff] px-5 py-12">
-
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
 
         {/* Left Side */}
         <div className="hidden flex-col justify-between bg-gradient-to-br from-violet-700 to-indigo-900 p-12 text-white md:flex">
-
           <Link href="/" className="text-3xl font-extrabold">
             Beche<span className="text-violet-300">daw.</span>
           </Link>
@@ -103,12 +144,10 @@ export default function LoginPage() {
           <p className="text-sm text-violet-200">
             Buy Smart. Sell Easy. Bechedaw.
           </p>
-
         </div>
 
         {/* Right Side */}
         <div className="p-8 sm:p-12">
-
           <Link
             href="/"
             className="mb-10 inline-block text-xl font-extrabold text-violet-700 md:hidden"
@@ -126,8 +165,39 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          {/* Google Login */}
+          <div className="mb-6">
+            <div className="flex justify-center">
+              <GoogleLogin
+                onSuccess={(response) => {
+                  if (response.credential) {
+                    handleGoogleSuccess(response.credential);
+                  } else {
+                    setError("Google credential was not received.");
+                  }
+                }}
+                onError={() => {
+                  setError("Google login was unsuccessful.");
+                }}
+                theme="outline"
+                size="large"
+                text="continue_with"
+                shape="rectangular"
+                width="350"
+              />
+            </div>
+          </div>
 
+          {/* Divider */}
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px flex-1 bg-gray-200" />
+            <span className="text-xs font-semibold text-gray-400">
+              OR CONTINUE WITH EMAIL
+            </span>
+            <div className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-5">
             {/* Email */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -170,7 +240,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Error Message */}
+            {/* Error */}
             {error && (
               <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
                 {error}
@@ -185,11 +255,10 @@ export default function LoginPage() {
             >
               {loading ? "Signing In..." : "Sign In"}
             </button>
-
           </form>
 
           <p className="mt-8 text-center text-sm text-gray-500">
-            Don't have an account?{" "}
+            Do not have an account?{" "}
             <Link
               href="/register"
               className="font-bold text-violet-600 hover:text-violet-700"
@@ -197,7 +266,6 @@ export default function LoginPage() {
               Create Account
             </Link>
           </p>
-
         </div>
       </div>
     </main>
