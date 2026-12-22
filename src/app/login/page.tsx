@@ -56,7 +56,7 @@ export default function LoginPage() {
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
-
+      window.dispatchEvent(new Event("auth-change"));
       router.refresh();
 
       if (user.role === "ADMIN") {

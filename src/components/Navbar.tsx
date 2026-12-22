@@ -19,26 +19,40 @@ type User = {
 export default function Navbar({ dark, setDark }: NavbarProps) {
   const router = useRouter();
 
-const [user, setUser] = useState<User | null>(() => {
-  if (typeof window !== "undefined") {
-    const savedUser = localStorage.getItem("user");
+  const [user, setUser] = useState<User | null>(null);
 
-    if (savedUser) {
-      try {
-        return JSON.parse(savedUser);
-      } catch {
-        localStorage.removeItem("user");
+  useEffect(() => {
+    const syncUser = () => {
+      const savedUser = localStorage.getItem("user");
+
+      if (savedUser) {
+        try {
+          setUser(JSON.parse(savedUser));
+        } catch {
+          localStorage.removeItem("user");
+          setUser(null);
+        }
+      } else {
+        setUser(null);
       }
-    }
-  }
+    };
 
-  return null;
-});
+    syncUser();
 
-  // Logout
+    window.addEventListener("auth-change", syncUser);
+    window.addEventListener("storage", syncUser);
+
+    return () => {
+      window.removeEventListener("auth-change", syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+
+    window.dispatchEvent(new Event("auth-change"));
 
     setUser(null);
     router.push("/");
@@ -54,12 +68,10 @@ const [user, setUser] = useState<User | null>(() => {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
 
-        {/* Logo */}
         <Link href="/" className="text-2xl font-extrabold tracking-tight">
           Beche<span className="text-violet-600">daw.</span>
         </Link>
 
-        {/* Navigation Links */}
         <div className="hidden items-center gap-8 text-sm font-medium md:flex">
           <Link href="/" className="text-violet-600">
             Home
@@ -78,10 +90,8 @@ const [user, setUser] = useState<User | null>(() => {
           </Link>
         </div>
 
-        {/* Right Side */}
         <div className="flex items-center gap-3">
 
-          {/* Theme Button */}
           <button
             onClick={() => setDark(!dark)}
             className={`rounded-full border px-4 py-2 text-sm transition ${
@@ -93,7 +103,6 @@ const [user, setUser] = useState<User | null>(() => {
             {dark ? "☀️ Light" : "🌙 Dark"}
           </button>
 
-          {/* User / Sign In */}
           {user ? (
             <div className="flex items-center gap-3">
 
