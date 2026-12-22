@@ -1,36 +1,197 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bechedaw – Community Buy & Sell Marketplace
+
+Bechedaw is a community-based online marketplace where users can buy and sell pre-owned products. The platform provides a secure and user-friendly environment for buyers, sellers, and administrators.
+
+## Features
+
+### Buyer Features
+- User registration and login.
+- Browse approved product listings.
+- Search and explore products.
+- View detailed product information.
+- Place orders.
+- Track order history and status.
+- Save and remove favorite products.
+- Submit product reviews after successful delivery.
+- AI-powered shopping assistant.
+
+### Seller Features
+- Apply for a seller account.
+- Access the seller dashboard after admin approval.
+- Create new product listings.
+- View and manage personal listings.
+- Edit pending listings.
+- Delete product listings.
+- View customer orders.
+- Update order statuses.
+
+### Admin Features
+- Admin dashboard.
+- Manage buyers and sellers.
+- Block and unblock users.
+- Suspend and reactivate sellers.
+- Verify user accounts.
+- Review and manage product listings.
+- Approve or reject seller applications.
+- Approve or reject product listings.
+- View platform analytics.
+- Monitor payment transactions.
+
+## Technology Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- JavaScript
+- Fetch API
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Google Gemini AI
+
+## Project Structure
+
+```text
+bechedaw-client/
+│
+├── public/
+│
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   │   ├── analytics/
+│   │   │   ├── listings/
+│   │   │   ├── transactions/
+│   │   │   └── users/
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── orders/
+│   │   │   ├── reviews/
+│   │   │   └── saved/
+│   │   │
+│   │   ├── login/
+│   │   ├── register/
+│   │   ├── products/
+│   │   └── seller/
+│   │
+│   └── components/
+│       ├── Navbar.tsx
+│       ├── Hero.tsx
+│       ├── Categories.tsx
+│       ├── FeaturedProducts.tsx
+│       ├── SellerSection.tsx
+│       └── Footer.tsx
+│
+├── package.json
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the frontend repository:
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+Go to the project directory:
+
+```bash
+cd bechedaw-client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend Connection
 
-## Learn More
+The frontend communicates with the Bechedaw backend API.
 
-To learn more about Next.js, take a look at the following resources:
+Default backend URL:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+http://localhost:5000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Make sure the backend server and MongoDB connection are running before testing the application.
 
-## Deploy on Vercel
+## Authentication and Authorization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Bechedaw uses JWT-based authentication.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The platform supports three roles:
+
+- USER – Buyer
+- SELLER – Approved seller
+- ADMIN – Platform administrator
+
+Role-based access control ensures that users can access only the features permitted for their accounts.
+
+## Main Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Homepage |
+| `/login` | User Login |
+| `/register` | User Registration |
+| `/dashboard` | Role-based Dashboard |
+| `/dashboard/orders` | My Orders |
+| `/dashboard/reviews` | My Reviews |
+| `/dashboard/saved` | Saved Items |
+| `/seller/apply` | Seller Application |
+| `/seller/dashboard` | Seller Dashboard |
+| `/seller/dashboard/listings` | My Listings |
+| `/admin/users` | User Management |
+| `/admin/listings` | Listing Management |
+| `/admin/analytics` | Platform Analytics |
+| `/admin/transactions` | Transaction Management |
+
+## Important Notes
+
+- New product listings require admin approval before appearing publicly.
+- Seller accounts require admin approval.
+- Suspended or blocked accounts cannot access protected features.
+- Payment records are currently managed through the backend payment system. Live Stripe or SSLCommerz payment processing is not yet integrated.
+
+## Future Improvements
+
+- Integrate a complete online payment gateway.
+- Improve advanced search and filtering.
+- Add more marketplace analytics.
+- Deploy the complete application.
+
+## License
+
+This project was developed as a marketplace application assignment.
