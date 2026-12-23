@@ -77,7 +77,7 @@ export default function Home() {
         params.set("limit", String(pageLimit));
 
         const response = await fetch(
-          `http://localhost:5000/api/listings?${params.toString()}`
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings?${params.toString()}`
         );
 
         if (!response.ok) {

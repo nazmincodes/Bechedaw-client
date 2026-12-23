@@ -39,7 +39,7 @@ function ProductDetailsContent() {
     const fetchProduct = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/listings/${id}`
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/${id}`
         );
 
         const result = await response.json();
@@ -78,7 +78,7 @@ function ProductDetailsContent() {
       setOrderError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders`,
         {
           method: "POST",
           headers: {

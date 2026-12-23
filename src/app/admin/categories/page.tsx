@@ -44,7 +44,7 @@ export default function AdminCategoriesPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/categories/admin/all",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/categories/admin/all`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -94,8 +94,8 @@ export default function AdminCategoriesPage() {
       const token = localStorage.getItem("token");
 
       const url = editingId
-        ? `http://localhost:5000/api/categories/${editingId}`
-        : "http://localhost:5000/api/categories";
+        ? `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/categories/${editingId}`
+        : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/categories`;
 
       const response = await fetch(url, {
         method: editingId ? "PATCH" : "POST",
@@ -171,7 +171,7 @@ export default function AdminCategoriesPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/categories/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/categories/${id}`,
         {
           method: "DELETE",
           headers: {

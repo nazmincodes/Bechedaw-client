@@ -29,7 +29,7 @@ export default function CreateListingPage() {
     const fetchCategories = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/categories"
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/categories`
         );
 
         const result = await response.json();
@@ -84,7 +84,7 @@ export default function CreateListingPage() {
         .filter((image) => image !== "");
 
       const response = await fetch(
-        "http://localhost:5000/api/listings",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings`,
         {
           method: "POST",
           headers: {

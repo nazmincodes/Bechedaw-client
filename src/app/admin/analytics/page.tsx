@@ -88,7 +88,7 @@ export default function AdminAnalyticsPage() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/analytics",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/analytics`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

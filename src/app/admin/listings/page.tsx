@@ -50,7 +50,7 @@ export default function AdminListingsPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/listings/admin/all?${params.toString()}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/admin/all?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -95,7 +95,7 @@ export default function AdminListingsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/listings/${id}/approve`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/${id}/approve`,
         {
           method: "PATCH",
           headers: {
@@ -134,7 +134,7 @@ export default function AdminListingsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/listings/${id}/reject`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/${id}/reject`,
         {
           method: "PATCH",
           headers: {

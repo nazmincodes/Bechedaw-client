@@ -59,7 +59,7 @@ export default function FeaturedProducts({
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/saved-items",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/saved-items`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -100,7 +100,7 @@ export default function FeaturedProducts({
       const isSaved = savedIds.includes(listingId);
 
       const response = await fetch(
-        `http://localhost:5000/api/saved-items/${listingId}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/saved-items/${listingId}`,
         {
           method: isSaved ? "DELETE" : "POST",
           headers: {

@@ -50,7 +50,7 @@ export default function AdminUsersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/users/admin/all?${params.toString()}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/admin/all?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -93,7 +93,7 @@ export default function AdminUsersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/users/admin/${user._id}/block`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/admin/${user._id}/block`,
         {
           method: "PATCH",
           headers: {
@@ -145,7 +145,7 @@ export default function AdminUsersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/users/admin/${user._id}/suspend`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/admin/${user._id}/suspend`,
         {
           method: "PATCH",
           headers: {
@@ -197,7 +197,7 @@ export default function AdminUsersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/users/admin/${user._id}/verify`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/admin/${user._id}/verify`,
         {
           method: "PATCH",
           headers: {

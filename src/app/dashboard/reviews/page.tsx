@@ -44,7 +44,7 @@ export default function MyReviewsPage() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/reviews/my-reviews",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/reviews/my-reviews`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -58,7 +58,7 @@ export default function AdminOrdersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/admin/all?${params.toString()}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/admin/all?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -94,7 +94,7 @@ export default function AdminOrdersPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/admin/${id}/status`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/admin/${id}/status`,
         {
           method: "PATCH",
           headers: {

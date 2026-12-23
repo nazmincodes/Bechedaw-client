@@ -54,7 +54,7 @@ export default function AdminTransactionsPage() {
       });
 
       const response = await fetch(
-        `http://localhost:5000/api/payments/admin/all?${params}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/payments/admin/all?${params}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

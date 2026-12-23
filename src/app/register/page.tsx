@@ -42,7 +42,7 @@ export default function RegisterPage() {
             }
 
             const profileResponse = await fetch(
-                "http://localhost:5000/api/users/me",
+                `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/me`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

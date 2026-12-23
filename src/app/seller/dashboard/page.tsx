@@ -38,7 +38,7 @@ export default function SellerDashboard() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/orders/seller",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/seller`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -74,7 +74,7 @@ export default function SellerDashboard() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/${orderId}/status`,
         {
           method: "PATCH",
           headers: {

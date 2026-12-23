@@ -37,7 +37,7 @@ function EditListingContent() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/listings/my-listings",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/my-listings`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -92,7 +92,7 @@ function EditListingContent() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/listings/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/listings/${id}`,
         {
           method: "PATCH",
           headers: {

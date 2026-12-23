@@ -26,7 +26,7 @@ export default function AdminReviewsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/reviews/admin/all",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/reviews/admin/all`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +65,7 @@ export default function AdminReviewsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/reviews/admin/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/reviews/admin/${id}`,
         {
           method: "DELETE",
           headers: {

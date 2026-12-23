@@ -39,7 +39,7 @@ export default function MyOrdersPage() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/orders/my-orders",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/my-orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -89,7 +89,7 @@ export default function MyOrdersPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/payments/sslcommerz/initiate",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/payments/sslcommerz/initiate`,
         {
           method: "POST",
           headers: {

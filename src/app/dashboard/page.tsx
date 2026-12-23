@@ -43,7 +43,7 @@ export default function DashboardPage() {
       setAppLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/seller-applications",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/seller-applications`,
         {
           headers: {
             Authorization: `Bearer ${authToken}`,
@@ -82,7 +82,7 @@ export default function DashboardPage() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/users/me",
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/me`,
           {
             headers: {
               Authorization: `Bearer ${authToken}`,
@@ -162,7 +162,7 @@ export default function DashboardPage() {
       const authToken = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/seller-applications/${applicationId}/${action}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/seller-applications/${applicationId}/${action}`,
         {
           method: "PATCH",
           headers: {
