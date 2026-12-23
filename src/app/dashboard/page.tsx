@@ -393,6 +393,64 @@ export default function DashboardPage() {
                 </p>
               </Link>
 
+              {/* Category Management */}
+              <Link
+                href="/admin/categories"
+                className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-100 text-2xl dark:bg-cyan-900/40">
+                  🗂️
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+                  Category Management
+                </h3>
+                <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                  Manage marketplace product categories.
+                </p>
+                <span className="font-semibold text-cyan-600 dark:text-cyan-400">
+                  Manage Categories →
+                </span>
+              </Link>
+              {/* Seller Applications */}
+              <Link
+                href="/admin/seller-applications"
+                className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl dark:bg-orange-900/40">
+                  📋
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+                  Seller Applications
+                </h3>
+                <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                  Review and approve seller registration requests.
+                </p>
+                <span className="font-semibold text-orange-600 dark:text-orange-400">
+                  Manage Applications →
+                </span>
+              </Link>
+              {/* Review Management */}
+              <Link
+                href="/admin/reviews"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 text-3xl transition group-hover:bg-yellow-500">
+                  ⭐
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Review Management
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  View and manage customer product reviews.
+                </p>
+
+                <p className="mt-5 font-bold text-yellow-600">
+                  Manage Reviews →
+                </p>
+              </Link>
+
               {/* Order Management */}
               <Link
                 href="/admin/orders"
@@ -663,4 +721,7 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+
+
 
