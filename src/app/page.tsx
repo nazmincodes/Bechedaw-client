@@ -318,7 +318,7 @@ export default function Home() {
       </section>
 
       {/* CATEGORY FILTER */}
-      <section className="mx-auto max-w-7xl px-5 pb-2 pt-4">
+      <section id="categories" className="mx-auto max-w-7xl px-5 pb-2 pt-4 scroll-mt-24">
         <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
           {categories.map((category) => (
             <button
@@ -401,4 +401,7 @@ export default function Home() {
     </main>
   );
 }
+
+
+
 
