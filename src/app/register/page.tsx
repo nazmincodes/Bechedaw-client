@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -22,38 +23,48 @@ export default function RegisterPage() {
             setLoading(true);
             setError("");
 
-            const response = await fetch(
-                "http://localhost:5000/api/auth/register",
+            const result = await authClient.signUp.email({
+                name,
+                email,
+                password,
+                phone,
+            } as any);
+
+            if (result.error) {
+                throw new Error(result.error.message || "Registration failed.");
+            }
+
+            const tokenResult = await authClient.token();
+            const token = tokenResult.data?.token;
+
+            if (tokenResult.error || !token) {
+                throw new Error("Account created, but token generation failed. Please login.");
+            }
+
+            const profileResponse = await fetch(
+                "http://localhost:5000/api/users/me",
                 {
-                    method: "POST",
                     headers: {
-                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
                     },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        password,
-                        phone,
-                    }),
                 }
             );
 
-            const result = await response.json();
+            const profileResult = await profileResponse.json();
 
-            if (!response.ok || !result.success) {
-                throw new Error(result.message || "Registration failed.");
+            if (!profileResponse.ok || !profileResult.success) {
+                throw new Error(profileResult.message || "Could not load user profile.");
             }
 
-            localStorage.setItem("token", result.token);
-            localStorage.setItem("user", JSON.stringify(result.user));
+            localStorage.setItem("token", token);
+            localStorage.setItem("user", JSON.stringify(profileResult.data));
 
+            window.dispatchEvent(new Event("auth-change"));
             router.push("/");
         } catch (err) {
-            if (err instanceof Error) {
-                setError(err.message);
-            } else {
-                setError("Something went wrong. Please try again.");
-            }
+            setError(
+                err instanceof Error ? err.message : "Registration failed. Please try again."
+            );
         } finally {
             setLoading(false);
         }

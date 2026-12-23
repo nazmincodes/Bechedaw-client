@@ -32,7 +32,7 @@ export default function AdminSellerApplicationsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/sellerApplications",
+        "http://localhost:5000/api/seller-applications",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -81,7 +81,7 @@ export default function AdminSellerApplicationsPage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/sellerApplications/${id}/${action}`,
+        `http://localhost:5000/api/seller-applications/${id}/${action}`,
         {
           method: "PATCH",
           headers: {
@@ -303,3 +303,4 @@ export default function AdminSellerApplicationsPage() {
     </main>
   );
 }
+

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,33 +34,38 @@ export default function LoginPage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+      const result = await authClient.signIn.email({
+        email,
+        password,
+      });
+
+      if (result.error) {
+        throw new Error(result.error.message || "Login failed.");
+      }
+
+      const tokenResult = await authClient.token();
+      const token = tokenResult.data?.token;
+
+      if (tokenResult.error || !token) {
+        throw new Error("Could not generate authentication token.");
+      }
+
+      const profileResponse = await fetch(
+        "http://localhost:5000/api/users/me",
         {
-          method: "POST",
           headers: {
-            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({ email, password }),
         }
       );
 
-      const result = await response.json();
+      const profileResult = await profileResponse.json();
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Login failed.");
+      if (!profileResponse.ok || !profileResult.success) {
+        throw new Error(profileResult.message || "Could not load user profile.");
       }
 
-      const token =
-        result.token ||
-        result.data?.token ||
-        result.data?.accessToken;
-
-      const user = result.user || result.data?.user;
-
-      if (!token || !user) {
-        throw new Error("Login information was not found.");
-      }
+      const user = profileResult.data;
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
@@ -67,9 +73,7 @@ export default function LoginPage() {
       redirectUser(user);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again."
+        err instanceof Error ? err.message : "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
