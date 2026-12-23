@@ -129,8 +129,8 @@ function EditListingContent() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="font-semibold text-[#9c4526]">
           Loading Product...
         </p>
       </div>
@@ -138,22 +138,22 @@ function EditListingContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-3xl">
 
         <div className="mb-8">
           <Link
             href="/seller/dashboard/listings"
-            className="font-semibold text-violet-600 hover:text-violet-800"
+            className="font-semibold text-[#9c4526] hover:text-[#602b1b]"
           >
             ← Back to My Listings
           </Link>
 
-          <h1 className="mt-5 text-3xl font-extrabold text-gray-900">
+          <h1 className="mt-5 text-3xl font-extrabold text-[#30231e]">
             Edit Product
           </h1>
 
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-[#8b7b72]">
             Update your product information.
           </p>
         </div>
@@ -166,10 +166,10 @@ function EditListingContent() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8"
+          className="space-y-6 rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm sm:p-8"
         >
           <div>
-            <label className="mb-2 block font-semibold text-gray-700">
+            <label className="mb-2 block font-semibold text-[#62534b]">
               Product Title
             </label>
 
@@ -178,13 +178,13 @@ function EditListingContent() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+              className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 outline-none focus:border-[#a95738]"
               placeholder="Enter product title"
             />
           </div>
 
           <div>
-            <label className="mb-2 block font-semibold text-gray-700">
+            <label className="mb-2 block font-semibold text-[#62534b]">
               Description
             </label>
 
@@ -193,14 +193,14 @@ function EditListingContent() {
               onChange={(e) => setDescription(e.target.value)}
               required
               rows={5}
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+              className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 outline-none focus:border-[#a95738]"
               placeholder="Describe your product"
             />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block font-semibold text-gray-700">
+              <label className="mb-2 block font-semibold text-[#62534b]">
                 Price (৳)
               </label>
 
@@ -210,20 +210,20 @@ function EditListingContent() {
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 outline-none focus:border-[#a95738]"
                 placeholder="Enter price"
               />
             </div>
 
             <div>
-              <label className="mb-2 block font-semibold text-gray-700">
+              <label className="mb-2 block font-semibold text-[#62534b]">
                 Condition
               </label>
 
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-violet-500"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 outline-none focus:border-[#a95738]"
               >
                 <option value="NEW">New</option>
                 <option value="LIKE_NEW">Like New</option>
@@ -234,7 +234,7 @@ function EditListingContent() {
           </div>
 
           <div>
-            <label className="mb-2 block font-semibold text-gray-700">
+            <label className="mb-2 block font-semibold text-[#62534b]">
               Location
             </label>
 
@@ -243,7 +243,7 @@ function EditListingContent() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               required
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
+              className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 outline-none focus:border-[#a95738]"
               placeholder="Enter product location"
             />
           </div>
@@ -252,14 +252,14 @@ function EditListingContent() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 rounded-xl bg-violet-600 px-6 py-3.5 font-bold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex-1 rounded-xl bg-[#9c4526] px-6 py-3.5 font-bold text-white transition hover:bg-[#78351e] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Updating..." : "Update Product"}
             </button>
 
             <Link
               href="/seller/dashboard/listings"
-              className="rounded-xl border border-gray-200 px-6 py-3.5 text-center font-semibold text-gray-700 hover:bg-gray-50"
+              className="rounded-xl border border-[#ead6cc] px-6 py-3.5 text-center font-semibold text-[#62534b] hover:bg-[#faf7f4]"
             >
               Cancel
             </Link>
@@ -274,8 +274,8 @@ export default function EditListingPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-gray-50">
-          <p className="font-semibold text-violet-600">
+        <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+          <p className="font-semibold text-[#9c4526]">
             Loading Product...
           </p>
         </div>

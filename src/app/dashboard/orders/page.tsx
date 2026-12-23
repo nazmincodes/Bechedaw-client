@@ -136,7 +136,7 @@ export default function MyOrdersPage() {
         return "bg-green-100 text-green-700";
 
       case "SHIPPED":
-        return "bg-blue-100 text-blue-700";
+        return "bg-[#f3e7df] text-[#9c4526]";
 
       case "CANCELLED":
         return "bg-red-100 text-red-700";
@@ -148,8 +148,8 @@ export default function MyOrdersPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8f9ff]">
-        <p className="font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="font-semibold text-[#9c4526]">
           Loading your orders...
         </p>
       </div>
@@ -157,24 +157,24 @@ export default function MyOrdersPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
+    <main className="min-h-screen bg-[#faf7f4] px-5 py-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-gray-900">
+            <h1 className="text-3xl font-extrabold text-[#30231e]">
               My Orders 📦
             </h1>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#8b7b72]">
               Track and manage your purchases.
             </p>
           </div>
 
           <Link
             href="/dashboard"
-            className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-100"
+            className="rounded-full border border-[#ead6cc] bg-white px-5 py-2.5 text-sm font-semibold text-[#62534b] transition hover:bg-[#f3e7df]"
           >
             ← Back to Dashboard
           </Link>
@@ -188,8 +188,8 @@ export default function MyOrdersPage() {
         )}
 
         {/* Order Count */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-900 p-6 text-white shadow-lg">
-          <p className="text-sm text-violet-200">
+        <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#9c4526] to-[#482014] p-6 text-white shadow-lg">
+          <p className="text-sm text-white/80">
             Total Orders
           </p>
 
@@ -200,21 +200,21 @@ export default function MyOrdersPage() {
 
         {/* Empty State */}
         {orders.length === 0 ? (
-          <div className="rounded-3xl border border-gray-100 bg-white px-6 py-16 text-center shadow-sm">
+          <div className="rounded-3xl border border-[#ead6cc] bg-white px-6 py-16 text-center shadow-sm">
             <div className="mb-5 text-6xl">🛍️</div>
 
-            <h2 className="mb-3 text-2xl font-bold text-gray-900">
+            <h2 className="mb-3 text-2xl font-bold text-[#30231e]">
               No Orders Yet!
             </h2>
 
-            <p className="mb-7 text-gray-500">
+            <p className="mb-7 text-[#8b7b72]">
               You haven&apos;t purchased anything yet. Explore our marketplace
               and find something you love.
             </p>
 
             <Link
               href="/"
-              className="inline-block rounded-full bg-violet-600 px-7 py-3 font-semibold text-white transition hover:bg-violet-700"
+              className="inline-block rounded-full bg-[#9c4526] px-7 py-3 font-semibold text-white transition hover:bg-[#602b1b]"
             >
               Explore Products
             </Link>
@@ -226,21 +226,21 @@ export default function MyOrdersPage() {
             {orders.map((order) => (
               <div
                 key={order._id}
-                className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md"
+                className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:shadow-md"
               >
                 {/* Order Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ead6cc] pb-4">
                   <div>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-[#a18f85]">
                       Order ID
                     </p>
 
-                    <p className="mt-1 text-sm font-bold text-gray-800">
+                    <p className="mt-1 text-sm font-bold text-[#30231e]">
                       #{order._id.slice(-8).toUpperCase()}
                     </p>
                   </div>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#8b7b72]">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -254,30 +254,30 @@ export default function MyOrdersPage() {
                       className="h-24 w-24 rounded-xl object-cover"
                     />
                   ) : (
-                    <div className="flex h-24 w-24 items-center justify-center rounded-xl bg-violet-100 text-3xl">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-xl bg-[#9c4526] text-3xl">
                       📦
                     </div>
                   )}
 
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-gray-900">
+                    <h3 className="text-lg font-bold text-[#30231e]">
                       {order.listing?.title || "Product unavailable"}
                     </h3>
 
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-2 text-sm text-[#8b7b72]">
                       Order Amount
                     </p>
 
-                    <p className="text-xl font-extrabold text-violet-700">
+                    <p className="text-xl font-extrabold text-[#9c4526]">
                       ৳{order.totalAmount.toLocaleString("en-BD")}
                     </p>
                   </div>
                 </div>
 
                 {/* Status Information */}
-                <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-4">
+                <div className="flex flex-wrap gap-3 border-t border-[#ead6cc] pt-4">
                   <div>
-                    <p className="mb-2 text-xs text-gray-400">
+                    <p className="mb-2 text-xs text-[#a18f85]">
                       Order Status
                     </p>
 
@@ -289,7 +289,7 @@ export default function MyOrdersPage() {
                   </div>
 
                   <div>
-                    <p className="mb-2 text-xs text-gray-400">
+                    <p className="mb-2 text-xs text-[#a18f85]">
                       Payment Status
                     </p>
 
@@ -308,11 +308,11 @@ export default function MyOrdersPage() {
                 {/* Pay Now Button */}
                 {order.paymentStatus !== "PAID" &&
                   order.orderStatus !== "CANCELLED" && (
-                    <div className="mt-5 border-t border-gray-100 pt-5">
+                    <div className="mt-5 border-t border-[#ead6cc] pt-5">
                       <button
                         onClick={() => handlePayment(order._id)}
                         disabled={payingId === order._id}
-                        className="rounded-xl bg-gradient-to-r from-violet-600 to-indigo-700 px-7 py-3 font-bold text-white shadow-md transition hover:from-violet-700 hover:to-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-xl bg-gradient-to-r from-[#9c4526] to-[#78351e] px-7 py-3 font-bold text-white shadow-md transition hover:from-[#9c4526] hover:to-[#602b1b] disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {payingId === order._id
                           ? "Connecting to Payment Gateway..."
@@ -329,3 +329,5 @@ export default function MyOrdersPage() {
     </main>
   );
 }
+
+

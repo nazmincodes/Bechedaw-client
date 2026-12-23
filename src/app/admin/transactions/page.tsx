@@ -112,33 +112,33 @@ export default function AdminTransactionsPage() {
       case "REFUNDED":
         return "bg-blue-100 text-blue-700";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-[#f3e7df] text-[#62534b]";
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
+    <main className="min-h-screen bg-[#faf7f4] px-5 py-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-bold text-violet-600">
+            <p className="font-bold text-[#9c4526]">
               ADMIN PANEL
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold text-gray-900">
+            <h1 className="mt-2 text-3xl font-extrabold text-[#30231e]">
               Transaction Management
             </h1>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-[#8b7b72]">
               Monitor all marketplace payment transactions.
             </p>
           </div>
 
           <Link
             href="/dashboard"
-            className="rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-50"
+            className="rounded-xl border border-[#ead6cc] bg-white px-5 py-3 font-semibold text-[#62534b] transition hover:bg-[#faf7f4]"
           >
             ← Dashboard
           </Link>
@@ -147,17 +147,17 @@ export default function AdminTransactionsPage() {
         {/* Statistics */}
         <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-semibold text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-[#8b7b72]">
               Total Transactions
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-gray-900">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#30231e]">
               {payments.length}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-semibold text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-[#8b7b72]">
               Successful Payments
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-green-600">
@@ -165,8 +165,8 @@ export default function AdminTransactionsPage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-semibold text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-[#8b7b72]">
               Pending Payments
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-amber-600">
@@ -174,8 +174,8 @@ export default function AdminTransactionsPage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-semibold text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-semibold text-[#8b7b72]">
               Failed Payments
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-red-600">
@@ -186,8 +186,8 @@ export default function AdminTransactionsPage() {
         </div>
 
         {/* Total Amount */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-900 p-7 text-white shadow-lg">
-          <p className="text-sm font-semibold text-violet-200">
+        <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#9c4526] to-[#482014] p-7 text-white shadow-lg">
+          <p className="text-sm font-semibold text-[#9c4526]">
             TOTAL AMOUNT IN FILTERED TRANSACTIONS
           </p>
 
@@ -197,22 +197,22 @@ export default function AdminTransactionsPage() {
         </div>
 
         {/* Filters */}
-        <div className="mb-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
 
             <div>
-              <h2 className="text-lg font-extrabold text-gray-900">
+              <h2 className="text-lg font-extrabold text-[#30231e]">
                 All Transactions
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-[#8b7b72]">
                 Filter transactions by payment status and method.
               </p>
             </div>
 
             <button
               onClick={fetchPayments}
-              className="rounded-xl bg-violet-600 px-5 py-3 font-bold text-white transition hover:bg-violet-700"
+              className="rounded-xl bg-[#9c4526] px-5 py-3 font-bold text-white transition hover:bg-[#602b1b]"
             >
               ↻ Refresh
             </button>
@@ -221,14 +221,14 @@ export default function AdminTransactionsPage() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Payment Status
               </label>
 
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none focus:border-violet-500"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 text-[#62534b] outline-none focus:border-[#9c4526]"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PENDING">Pending</option>
@@ -239,14 +239,14 @@ export default function AdminTransactionsPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Payment Method
               </label>
 
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none focus:border-violet-500"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 text-[#62534b] outline-none focus:border-[#9c4526]"
               >
                 <option value="ALL">All Methods</option>
                 <option value="STRIPE">Stripe</option>
@@ -265,21 +265,21 @@ export default function AdminTransactionsPage() {
         )}
 
         {/* Transaction Table */}
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#ead6cc] bg-white shadow-sm">
 
           {loading ? (
-            <div className="py-16 text-center font-bold text-violet-600">
+            <div className="py-16 text-center font-bold text-[#9c4526]">
               Loading Transactions...
             </div>
           ) : payments.length === 0 ? (
             <div className="py-16 text-center">
               <div className="text-5xl">💳</div>
 
-              <h3 className="mt-4 text-xl font-bold text-gray-800">
+              <h3 className="mt-4 text-xl font-bold text-[#30231e]">
                 No Transactions Found
               </h3>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#8b7b72]">
                 There are no transactions matching your filters.
               </p>
             </div>
@@ -287,7 +287,7 @@ export default function AdminTransactionsPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1100px] text-left">
 
-                <thead className="bg-gray-50">
+                <thead className="bg-[#faf7f4]">
                   <tr>
                     {[
                       "Transaction",
@@ -301,7 +301,7 @@ export default function AdminTransactionsPage() {
                     ].map((heading) => (
                       <th
                         key={heading}
-                        className="px-5 py-4 text-xs font-extrabold uppercase tracking-wide text-gray-500"
+                        className="px-5 py-4 text-xs font-extrabold uppercase tracking-wide text-[#8b7b72]"
                       >
                         {heading}
                       </th>
@@ -314,46 +314,46 @@ export default function AdminTransactionsPage() {
                   {payments.map((payment) => (
                     <tr
                       key={payment._id}
-                      className="transition hover:bg-gray-50"
+                      className="transition hover:bg-[#faf7f4]"
                     >
 
                       <td className="px-5 py-5">
-                        <p className="font-bold text-gray-800">
+                        <p className="font-bold text-[#30231e]">
                           {payment.transactionId || "Not Available"}
                         </p>
 
-                        <p className="mt-1 text-xs text-gray-400">
+                        <p className="mt-1 text-xs text-[#a18f85]">
                           ID: {payment._id.slice(-8)}
                         </p>
                       </td>
 
                       <td className="px-5 py-5">
-                        <p className="font-semibold text-gray-800">
+                        <p className="font-semibold text-[#30231e]">
                           {payment.buyer?.name || "N/A"}
                         </p>
 
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#8b7b72]">
                           {payment.buyer?.email || ""}
                         </p>
                       </td>
 
                       <td className="px-5 py-5">
-                        <p className="font-semibold text-gray-800">
+                        <p className="font-semibold text-[#30231e]">
                           {payment.seller?.name || "N/A"}
                         </p>
 
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#8b7b72]">
                           {payment.seller?.email || ""}
                         </p>
                       </td>
 
-                      <td className="px-5 py-5 font-extrabold text-gray-900">
+                      <td className="px-5 py-5 font-extrabold text-[#30231e]">
                         {payment.currency}{" "}
                         {payment.amount.toLocaleString()}
                       </td>
 
                       <td className="px-5 py-5">
-                        <span className="rounded-lg bg-violet-50 px-3 py-2 text-xs font-bold text-violet-700">
+                        <span className="rounded-lg bg-[#f3e7df] px-3 py-2 text-xs font-bold text-[#9c4526]">
                           {payment.paymentMethod}
                         </span>
                       </td>
@@ -369,12 +369,12 @@ export default function AdminTransactionsPage() {
                       </td>
 
                       <td className="px-5 py-5">
-                        <span className="rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-700">
+                        <span className="rounded-lg bg-[#f3e7df] px-3 py-2 text-xs font-bold text-[#62534b]">
                           {payment.order?.orderStatus || "N/A"}
                         </span>
                       </td>
 
-                      <td className="px-5 py-5 text-sm text-gray-600">
+                      <td className="px-5 py-5 text-sm text-[#62534b]">
                         {new Date(payment.createdAt).toLocaleDateString()}
                       </td>
 
@@ -392,3 +392,4 @@ export default function AdminTransactionsPage() {
     </main>
   );
 }
+

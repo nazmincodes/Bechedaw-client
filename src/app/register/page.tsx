@@ -38,7 +38,9 @@ export default function RegisterPage() {
             const token = tokenResult.data?.token;
 
             if (tokenResult.error || !token) {
-                throw new Error("Account created, but token generation failed. Please login.");
+                throw new Error(
+                    "Account created, but token generation failed. Please login."
+                );
             }
 
             const profileResponse = await fetch(
@@ -53,7 +55,9 @@ export default function RegisterPage() {
             const profileResult = await profileResponse.json();
 
             if (!profileResponse.ok || !profileResult.success) {
-                throw new Error(profileResult.message || "Could not load user profile.");
+                throw new Error(
+                    profileResult.message || "Could not load user profile."
+                );
             }
 
             localStorage.setItem("token", token);
@@ -63,7 +67,9 @@ export default function RegisterPage() {
             router.push("/");
         } catch (err) {
             setError(
-                err instanceof Error ? err.message : "Registration failed. Please try again."
+                err instanceof Error
+                    ? err.message
+                    : "Registration failed. Please try again."
             );
         } finally {
             setLoading(false);
@@ -71,59 +77,90 @@ export default function RegisterPage() {
     };
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-[#f5f6ff] px-5 py-12">
+        <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#faf7f4] via-[#f5eae3] to-[#ead6cc] px-4 py-10 sm:px-6">
 
-            <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+            <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#c77c5d]/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-[#9c4526]/10 blur-3xl" />
 
-                {/* Left Side */}
-                <div className="hidden flex-col justify-between bg-gradient-to-br from-violet-700 to-indigo-900 p-12 text-white md:flex">
+            <div className="relative grid w-full max-w-5xl overflow-hidden rounded-[30px] border border-white/70 bg-white shadow-[0_25px_80px_rgba(96,43,27,0.16)] md:grid-cols-2">
 
-                    <Link href="/" className="text-3xl font-extrabold">
-                        Beche<span className="text-violet-300">daw.</span>
+                {/* Left Brand Section */}
+                <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#a95332] via-[#82391f] to-[#482014] p-10 text-white md:flex lg:p-14">
+
+                    <div className="pointer-events-none absolute -right-24 -top-20 h-80 w-80 rounded-full border-[45px] border-white/[0.06]" />
+                    <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[55px] border-white/[0.06]" />
+
+                    <Link href="/" className="relative text-3xl font-black tracking-tight">
+                        Beche<span className="text-[#f5c9ad]">daw.</span>
                     </Link>
 
-                    <div>
-                        <h1 className="mb-5 text-4xl font-extrabold leading-tight">
-                            Join Our Growing Marketplace!
+                    <div className="relative py-12">
+                        <div className="mb-6 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#ffe0ce]">
+                            JOIN OUR COMMUNITY
+                        </div>
+
+                        <h1 className="mb-6 text-4xl font-extrabold leading-[1.2] lg:text-5xl">
+                            Start Your
+                            <span className="mt-2 block text-[#f5c9ad]">
+                                Marketplace Journey!
+                            </span>
                         </h1>
 
-                        <p className="text-base leading-7 text-violet-100">
-                            Create your account and discover amazing products.
-                            Buy and sell pre-owned items with ease.
+                        <p className="max-w-sm text-base leading-8 text-white/80">
+                            Create your account and explore amazing products.
+                            Buy and sell pre-owned items with a trusted community.
                         </p>
+
+                        <div className="mt-9 flex items-center gap-3">
+                            <div className="h-1.5 w-10 rounded-full bg-[#f5c9ad]" />
+                            <div className="h-1.5 w-5 rounded-full bg-white/30" />
+                            <div className="h-1.5 w-5 rounded-full bg-white/30" />
+                        </div>
                     </div>
 
-                    <p className="text-sm text-violet-200">
+                    <p className="relative text-sm font-medium tracking-wide text-white/70">
                         Buy Smart. Sell Easy. Bechedaw.
                     </p>
+                </section>
 
-                </div>
+                {/* Registration Form */}
+                <section className="p-6 sm:p-10 lg:p-12">
 
-                {/* Right Side */}
-                <div className="p-8 sm:p-12">
+                    <div className="mb-7 flex items-center justify-between">
+                        <Link
+                            href="/"
+                            className="text-2xl font-black tracking-tight text-[#9c4526] md:hidden"
+                        >
+                            Bechedaw.
+                        </Link>
 
-                    <Link
-                        href="/"
-                        className="mb-8 inline-block text-xl font-extrabold text-violet-700 md:hidden"
-                    >
-                        Bechedaw.
-                    </Link>
+                        <Link
+                            href="/"
+                            className="ml-auto rounded-full border border-[#ead6cc] px-4 py-2 text-xs font-semibold text-[#62534b] transition hover:border-[#9c4526] hover:bg-[#faf3ef] hover:text-[#9c4526]"
+                        >
+                            ← Back to Home
+                        </Link>
+                    </div>
 
                     <div className="mb-7">
-                        <h2 className="text-3xl font-extrabold text-gray-900">
-                            Create Account
+                        <span className="mb-3 inline-block rounded-full bg-[#f8ece5] px-3 py-1.5 text-xs font-bold tracking-wider text-[#9c4526]">
+                            CREATE YOUR ACCOUNT
+                        </span>
+
+                        <h2 className="text-3xl font-extrabold tracking-tight text-[#30231e] sm:text-4xl">
+                            Join Bechedaw
                         </h2>
 
-                        <p className="mt-2 text-sm text-gray-500">
-                            Join Bechedaw and start your journey.
+                        <p className="mt-3 text-sm leading-6 text-[#8b7b72]">
+                            Create your account and start buying and selling today.
                         </p>
                     </div>
 
                     <form onSubmit={handleRegister} className="space-y-4">
 
-                        {/* Name */}
+                        {/* Full Name */}
                         <div>
-                            <label className="mb-2 block text-sm font-semibold text-gray-700">
+                            <label className="mb-2 block text-sm font-bold text-[#49372e]">
                                 Full Name
                             </label>
 
@@ -133,13 +170,13 @@ export default function RegisterPage() {
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="Enter your full name"
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                                className="w-full rounded-xl border border-[#ead6cc] bg-[#fcf9f7] px-4 py-3.5 text-sm text-[#30231e] placeholder:text-[#b3a39a] outline-none transition duration-200 focus:border-[#9c4526] focus:bg-white focus:ring-4 focus:ring-[#9c4526]/10"
                             />
                         </div>
 
                         {/* Email */}
                         <div>
-                            <label className="mb-2 block text-sm font-semibold text-gray-700">
+                            <label className="mb-2 block text-sm font-bold text-[#49372e]">
                                 Email Address
                             </label>
 
@@ -149,13 +186,13 @@ export default function RegisterPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                                className="w-full rounded-xl border border-[#ead6cc] bg-[#fcf9f7] px-4 py-3.5 text-sm text-[#30231e] placeholder:text-[#b3a39a] outline-none transition duration-200 focus:border-[#9c4526] focus:bg-white focus:ring-4 focus:ring-[#9c4526]/10"
                             />
                         </div>
 
                         {/* Phone */}
                         <div>
-                            <label className="mb-2 block text-sm font-semibold text-gray-700">
+                            <label className="mb-2 block text-sm font-bold text-[#49372e]">
                                 Phone Number
                             </label>
 
@@ -165,13 +202,13 @@ export default function RegisterPage() {
                                 onChange={(e) => setPhone(e.target.value)}
                                 placeholder="Enter your phone number"
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                                className="w-full rounded-xl border border-[#ead6cc] bg-[#fcf9f7] px-4 py-3.5 text-sm text-[#30231e] placeholder:text-[#b3a39a] outline-none transition duration-200 focus:border-[#9c4526] focus:bg-white focus:ring-4 focus:ring-[#9c4526]/10"
                             />
                         </div>
 
                         {/* Password */}
                         <div>
-                            <label className="mb-2 block text-sm font-semibold text-gray-700">
+                            <label className="mb-2 block text-sm font-bold text-[#49372e]">
                                 Password
                             </label>
 
@@ -183,22 +220,26 @@ export default function RegisterPage() {
                                     placeholder="Create a password"
                                     required
                                     minLength={6}
-                                    className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 pr-20 text-sm text-gray-900 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                                    className="w-full rounded-xl border border-[#ead6cc] bg-[#fcf9f7] px-4 py-3.5 pr-20 text-sm text-[#30231e] placeholder:text-[#b3a39a] outline-none transition duration-200 focus:border-[#9c4526] focus:bg-white focus:ring-4 focus:ring-[#9c4526]/10"
                                 />
 
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-violet-600"
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-bold text-[#9c4526] transition hover:bg-[#f8ece5] hover:text-[#602b1b]"
                                 >
                                     {showPassword ? "Hide" : "Show"}
                                 </button>
                             </div>
+
+                            <p className="mt-2 text-xs text-[#a18f85]">
+                                Password must contain at least 6 characters.
+                            </p>
                         </div>
 
                         {/* Error */}
                         {error && (
-                            <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                                 {error}
                             </div>
                         )}
@@ -207,24 +248,32 @@ export default function RegisterPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full rounded-xl bg-violet-600 py-4 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="w-full rounded-xl bg-gradient-to-r from-[#9c4526] to-[#78331e] py-4 text-sm font-bold text-white shadow-lg shadow-[#9c4526]/20 transition duration-200 hover:-translate-y-0.5 hover:from-[#87391f] hover:to-[#602b1b] hover:shadow-xl active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                            {loading ? "Creating Account..." : "Create Account"}
+                            {loading ? "Creating Account..." : "Create Your Account"}
                         </button>
 
                     </form>
 
-                    <p className="mt-7 text-center text-sm text-gray-500">
-                        Already have an account?{" "}
+                    {/* Login Link */}
+                    <div className="mt-7 rounded-xl border border-[#ead6cc] bg-[#fcf8f5] px-4 py-4 text-center">
+                        <p className="text-sm text-[#62534b]">
+                            Already have an account?
+                        </p>
+
                         <Link
                             href="/login"
-                            className="font-bold text-violet-600 hover:text-violet-700"
+                            className="mt-1 inline-block text-sm font-extrabold text-[#9c4526] underline decoration-[#d8a48d] decoration-2 underline-offset-4 transition hover:text-[#602b1b]"
                         >
-                            Sign In
+                            Sign In →
                         </Link>
+                    </div>
+
+                    <p className="mt-7 text-center text-xs text-[#a18f85]">
+                        © 2026 Bechedaw. All rights reserved.
                     </p>
 
-                </div>
+                </section>
             </div>
         </main>
     );

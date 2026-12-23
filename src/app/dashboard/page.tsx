@@ -197,8 +197,8 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8f9ff]">
-        <p className="font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="font-semibold text-[#9c4526]">
           Loading Dashboard...
         </p>
       </div>
@@ -207,14 +207,14 @@ export default function DashboardPage() {
 
   if (error || !user) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f8f9ff]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#faf7f4]">
         <p className="font-semibold text-red-500">
           {error || "Unable to load profile."}
         </p>
 
         <button
           onClick={() => router.push("/login")}
-          className="rounded-full bg-violet-600 px-5 py-2 text-white"
+          className="rounded-full bg-[#9c4526] px-5 py-2 text-white"
         >
           Go to Login
         </button>
@@ -223,22 +223,22 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f9ff] px-5 py-10">
+    <main className="min-h-screen bg-[#faf7f4] px-5 py-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
-            className="text-2xl font-extrabold text-gray-900"
+            className="text-2xl font-extrabold text-[#30231e]"
           >
-            Beche<span className="text-violet-600">daw.</span>
+            Beche<span className="text-[#9c4526]">daw.</span>
           </Link>
 
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700"
+              className="rounded-full border border-[#ead6cc] bg-white px-5 py-2.5 text-sm font-semibold text-[#62534b]"
             >
               Back to Home
             </Link>
@@ -253,8 +253,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Welcome */}
-        <section className="mb-10 rounded-3xl bg-gradient-to-r from-violet-700 to-indigo-900 p-8 text-white shadow-xl md:p-12">
-          <p className="mb-3 text-sm font-medium text-violet-200">
+        <section className="mb-10 rounded-3xl bg-gradient-to-r from-[#9c4526] to-[#482014] p-8 text-white shadow-xl md:p-12">
+          <p className="mb-3 text-sm font-medium text-white/80">
             {user.role} DASHBOARD
           </p>
 
@@ -262,32 +262,32 @@ export default function DashboardPage() {
             Welcome back, {user.name}! 👋
           </h1>
 
-          <p className="text-sm text-violet-100 md:text-base">
+          <p className="text-sm text-white/80 md:text-base">
             Manage your marketplace activities from here.
           </p>
         </section>
 
         {/* Profile */}
-        <section className="mb-10 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
-          <h2 className="mb-6 text-xl font-bold text-gray-900">
+        <section className="mb-10 rounded-2xl border border-[#ead6cc] bg-white p-7 shadow-sm">
+          <h2 className="mb-6 text-xl font-bold text-[#30231e]">
             Profile Information
           </h2>
 
           <div className="flex flex-wrap items-center gap-5">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-2xl font-bold text-violet-700">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#9c4526] text-2xl font-bold text-white">
               {user.name.charAt(0).toUpperCase()}
             </div>
 
             <div>
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-bold text-[#30231e]">
                 {user.name}
               </h3>
 
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[#8b7b72]">
                 {user.email}
               </p>
 
-              <span className="mt-2 inline-block rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-700">
+              <span className="mt-2 inline-block rounded-full bg-[#9c4526] px-3 py-1 text-xs font-bold text-white">
                 {user.role}
               </span>
             </div>
@@ -298,7 +298,7 @@ export default function DashboardPage() {
         {user.role === "ADMIN" && (
           <section>
 
-            <h2 className="mb-6 text-2xl font-extrabold text-gray-900">
+            <h2 className="mb-6 text-2xl font-extrabold text-[#30231e]">
               Admin Management
             </h2>
 
@@ -308,21 +308,21 @@ export default function DashboardPage() {
               {/* User Management */}
               <Link
                 href="/admin/users"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl transition group-hover:bg-blue-600">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f3e7df] text-3xl transition group-hover:bg-[#602b1b]">
                   👥
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   User Management
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Manage buyers, sellers, account status and verification.
                 </p>
 
-                <p className="mt-5 font-bold text-blue-600">
+                <p className="mt-5 font-bold text-[#9c4526]">
                   Manage Users →
                 </p>
               </Link>
@@ -330,21 +330,21 @@ export default function DashboardPage() {
               {/* Listing Management */}
               <Link
                 href="/admin/listings"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-3xl transition group-hover:bg-violet-600">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#9c4526] text-3xl transition group-hover:bg-[#9c4526]">
                   📦
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Listing Management
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Review, approve and manage all product listings.
                 </p>
 
-                <p className="mt-5 font-bold text-violet-600">
+                <p className="mt-5 font-bold text-[#9c4526]">
                   Manage Listings →
                 </p>
               </Link>
@@ -352,17 +352,17 @@ export default function DashboardPage() {
               {/* Seller Applications */}
               <a
                 href="#seller-applications"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-3xl transition group-hover:bg-green-600">
                   🏪
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Seller Applications
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Review and approve new seller registration requests.
                 </p>
 
@@ -374,17 +374,17 @@ export default function DashboardPage() {
               {/* Analytics */}
               <Link
                 href="/admin/analytics"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-3xl transition group-hover:bg-orange-600">
                   📊
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Platform Analytics
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Monitor users, listings, orders and marketplace revenue.
                 </p>
 
@@ -396,15 +396,15 @@ export default function DashboardPage() {
               {/* Category Management */}
               <Link
                 href="/admin/categories"
-                className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-100 text-2xl dark:bg-cyan-900/40">
                   🗂️
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+                <h3 className="mb-2 text-lg font-bold text-[#30231e] dark:text-white">
                   Category Management
                 </h3>
-                <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mb-4 text-sm text-[#8b7b72] dark:text-gray-400">
                   Manage marketplace product categories.
                 </p>
                 <span className="font-semibold text-cyan-600 dark:text-cyan-400">
@@ -414,15 +414,15 @@ export default function DashboardPage() {
               {/* Seller Applications */}
               <Link
                 href="/admin/seller-applications"
-                className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl dark:bg-orange-900/40">
                   📋
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+                <h3 className="mb-2 text-lg font-bold text-[#30231e] dark:text-white">
                   Seller Applications
                 </h3>
-                <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mb-4 text-sm text-[#8b7b72] dark:text-gray-400">
                   Review and approve seller registration requests.
                 </p>
                 <span className="font-semibold text-orange-600 dark:text-orange-400">
@@ -432,17 +432,17 @@ export default function DashboardPage() {
               {/* Review Management */}
               <Link
                 href="/admin/reviews"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 text-3xl transition group-hover:bg-yellow-500">
                   ⭐
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Review Management
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   View and manage customer product reviews.
                 </p>
 
@@ -454,17 +454,17 @@ export default function DashboardPage() {
               {/* Order Management */}
               <Link
                 href="/admin/orders"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-3xl transition group-hover:bg-green-600">
                   📋
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Order Management
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   View and manage all marketplace orders and their statuses.
                 </p>
 
@@ -476,21 +476,21 @@ export default function DashboardPage() {
               {/* Transaction Management */}
               <Link
                 href="/admin/transactions"
-                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-3xl transition group-hover:bg-indigo-600">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ead6cc] text-3xl transition group-hover:bg-[#9c4526]">
                   💳
                 </div>
 
-                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                <h3 className="mt-5 text-xl font-extrabold text-[#30231e]">
                   Transaction Management
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   View and monitor all marketplace payment transactions.
                 </p>
 
-                <p className="mt-5 font-bold text-indigo-600">
+                <p className="mt-5 font-bold text-[#9c4526]">
                   Manage Transactions →
                 </p>
               </Link>
@@ -502,11 +502,11 @@ export default function DashboardPage() {
               className="mb-6 flex flex-wrap items-center justify-between gap-3"
             >
               <div>
-                <h2 className="text-2xl font-extrabold text-gray-900">
+                <h2 className="text-2xl font-extrabold text-[#30231e]">
                   Seller Applications
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Review and manage seller registration requests.
                 </p>
               </div>
@@ -517,23 +517,23 @@ export default function DashboardPage() {
                     localStorage.getItem("token") || ""
                   )
                 }
-                className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white hover:bg-violet-700"
+                className="rounded-xl bg-[#9c4526] px-5 py-3 text-sm font-bold text-white hover:bg-[#602b1b]"
               >
                 Refresh
               </button>
             </div>
 
             {appLoading ? (
-              <p className="py-10 text-center text-violet-600">
+              <p className="py-10 text-center text-[#9c4526]">
                 Loading applications...
               </p>
             ) : applications.length === 0 ? (
               <div className="rounded-2xl bg-white p-12 text-center shadow-sm">
-                <p className="text-lg font-bold text-gray-800">
+                <p className="text-lg font-bold text-[#30231e]">
                   No Seller Applications
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   New seller applications will appear here.
                 </p>
               </div>
@@ -542,21 +542,21 @@ export default function DashboardPage() {
                 {applications.map((application) => (
                   <div
                     key={application._id}
-                    className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+                    className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-xl font-bold text-gray-900">
+                        <h3 className="text-xl font-bold text-[#30231e]">
                           {application.businessName}
                         </h3>
 
-                        <p className="mt-2 text-sm text-gray-500">
+                        <p className="mt-2 text-sm text-[#8b7b72]">
                           {application.user?.name ||
                             application.applicant?.name ||
                             "Applicant"}
                         </p>
 
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-[#8b7b72]">
                           {application.user?.email ||
                             application.applicant?.email ||
                             ""}
@@ -568,34 +568,34 @@ export default function DashboardPage() {
                       </span>
                     </div>
 
-                    <div className="mt-5 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-4 border-t border-[#ead6cc] pt-5 sm:grid-cols-2">
 
                       <div>
-                        <p className="text-xs font-bold uppercase text-gray-400">
+                        <p className="text-xs font-bold uppercase text-[#a18f85]">
                           Phone
                         </p>
 
-                        <p className="mt-1 text-sm text-gray-700">
+                        <p className="mt-1 text-sm text-[#62534b]">
                           {application.phone}
                         </p>
                       </div>
 
                       <div>
-                        <p className="text-xs font-bold uppercase text-gray-400">
+                        <p className="text-xs font-bold uppercase text-[#a18f85]">
                           Address
                         </p>
 
-                        <p className="mt-1 text-sm text-gray-700">
+                        <p className="mt-1 text-sm text-[#62534b]">
                           {application.address}
                         </p>
                       </div>
 
                       <div className="sm:col-span-2">
-                        <p className="text-xs font-bold uppercase text-gray-400">
+                        <p className="text-xs font-bold uppercase text-[#a18f85]">
                           Business Description
                         </p>
 
-                        <p className="mt-1 text-sm leading-6 text-gray-700">
+                        <p className="mt-1 text-sm leading-6 text-[#62534b]">
                           {application.description}
                         </p>
                       </div>
@@ -644,17 +644,17 @@ export default function DashboardPage() {
         {/* SELLER DASHBOARD LINK */}
         {user.role === "SELLER" && (
           <section className="rounded-2xl bg-white p-8 shadow-sm">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-[#30231e]">
               Seller Management
             </h2>
 
-            <p className="mt-3 text-gray-500">
+            <p className="mt-3 text-[#8b7b72]">
               Manage your products and customer orders.
             </p>
 
             <button
               onClick={handleRoleDashboard}
-              className="mt-6 rounded-xl bg-violet-600 px-7 py-3 font-bold text-white hover:bg-violet-700"
+              className="mt-6 rounded-xl bg-[#9c4526] px-7 py-3 font-bold text-white hover:bg-[#602b1b]"
             >
               Open Seller Dashboard →
             </button>
@@ -664,7 +664,7 @@ export default function DashboardPage() {
         {/* BUYER DASHBOARD */}
         {user.role === "USER" && (
           <section>
-            <h2 className="mb-6 text-2xl font-extrabold text-gray-900">
+            <h2 className="mb-6 text-2xl font-extrabold text-[#30231e]">
               My Activities
             </h2>
 
@@ -693,21 +693,21 @@ export default function DashboardPage() {
                 <Link
                   href={item.link}
                   key={item.title}
-                  className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                  className="group rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-2xl">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#9c4526] text-2xl">
                     {item.icon}
                   </div>
 
-                  <h3 className="mb-2 text-lg font-bold text-gray-900">
+                  <h3 className="mb-2 text-lg font-bold text-[#30231e]">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm leading-6 text-gray-500">
+                  <p className="text-sm leading-6 text-[#8b7b72]">
                     {item.description}
                   </p>
 
-                  <p className="mt-5 text-sm font-bold text-violet-600">
+                  <p className="mt-5 text-sm font-bold text-[#9c4526]">
                     Explore →
                   </p>
                 </Link>
@@ -721,6 +721,9 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+
+
 
 
 

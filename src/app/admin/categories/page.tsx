@@ -204,42 +204,42 @@ export default function AdminCategoriesPage() {
   const inactiveCount = categories.length - activeCount;
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900 dark:bg-[#100D1C] dark:text-white sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-[#faf7f4] px-4 py-8 text-[#30231e] dark:bg-[#211a17] dark:text-white sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <Link
               href="/dashboard"
-              className="mb-3 inline-block text-sm text-violet-600 hover:underline dark:text-violet-400"
+              className="mb-3 inline-block text-sm text-[#9c4526] hover:underline dark:text-[#9c4526]"
             >
               ← Back to Dashboard
             </Link>
 
             <h1 className="text-3xl font-bold">Category Management</h1>
 
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Create, update and manage marketplace categories.
             </p>
           </div>
 
           <button
             onClick={fetchCategories}
-            className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+            className="rounded-xl bg-[#9c4526] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#602b1b]"
           >
             ↻ Refresh
           </button>
         </div>
 
         <div className="mb-7 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1D1830]">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="rounded-2xl border border-[#9c4526] bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#30231e]">
+            <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Total Categories
             </p>
             <h2 className="mt-2 text-3xl font-bold">{categories.length}</h2>
           </div>
 
-          <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1D1830]">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#30231e]">
+            <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Active Categories
             </p>
             <h2 className="mt-2 text-3xl font-bold text-green-600">
@@ -247,8 +247,8 @@ export default function AdminCategoriesPage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-red-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#1D1830]">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="rounded-2xl border border-red-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#30231e]">
+            <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Inactive Categories
             </p>
             <h2 className="mt-2 text-3xl font-bold text-red-500">
@@ -257,7 +257,7 @@ export default function AdminCategoriesPage() {
           </div>
         </div>
 
-        <section className="mb-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1D1830]">
+        <section className="mb-8 rounded-2xl border border-[#9c4526] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#30231e]">
           <h2 className="mb-5 text-xl font-bold">
             {editingId ? "Edit Category" : "Create New Category"}
           </h2>
@@ -273,7 +273,7 @@ export default function AdminCategoriesPage() {
                 onChange={handleChange}
                 placeholder="e.g. Electronics"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-violet-500 dark:border-white/10 dark:bg-[#29223F]"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 outline-none focus:border-[#9c4526] dark:border-white/10 dark:bg-[#3b2b24]"
               />
             </div>
 
@@ -287,7 +287,7 @@ export default function AdminCategoriesPage() {
                 onChange={handleChange}
                 placeholder="e.g. electronics"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-violet-500 dark:border-white/10 dark:bg-[#29223F]"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 outline-none focus:border-[#9c4526] dark:border-white/10 dark:bg-[#3b2b24]"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function AdminCategoriesPage() {
                 value={form.image}
                 onChange={handleChange}
                 placeholder="https://example.com/image.jpg"
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-violet-500 dark:border-white/10 dark:bg-[#29223F]"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 outline-none focus:border-[#9c4526] dark:border-white/10 dark:bg-[#3b2b24]"
               />
             </div>
 
@@ -313,7 +313,7 @@ export default function AdminCategoriesPage() {
                 value={form.description}
                 onChange={handleChange}
                 placeholder="Category description"
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-violet-500 dark:border-white/10 dark:bg-[#29223F]"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 outline-none focus:border-[#9c4526] dark:border-white/10 dark:bg-[#3b2b24]"
               />
             </div>
 
@@ -321,7 +321,7 @@ export default function AdminCategoriesPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+                className="rounded-xl bg-[#9c4526] px-6 py-3 font-semibold text-white transition hover:bg-[#602b1b] disabled:opacity-50"
               >
                 {saving
                   ? "Saving..."
@@ -334,7 +334,7 @@ export default function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={cancelEdit}
-                  className="rounded-xl border border-gray-300 px-6 py-3 font-semibold text-gray-600 hover:bg-gray-100 dark:border-white/20 dark:text-gray-300 dark:hover:bg-white/10"
+                  className="rounded-xl border border-[#d9b9a9] px-6 py-3 font-semibold text-[#62534b] hover:bg-[#f3e7df] dark:border-white/20 dark:text-gray-300 dark:hover:bg-white/10"
                 >
                   Cancel Edit
                 </button>
@@ -355,23 +355,23 @@ export default function AdminCategoriesPage() {
           )}
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-sm dark:border-white/10 dark:bg-[#1D1830]">
-          <div className="border-b border-gray-100 px-5 py-4 dark:border-white/10">
+        <section className="overflow-hidden rounded-2xl border border-[#9c4526] bg-white shadow-sm dark:border-white/10 dark:bg-[#30231e]">
+          <div className="border-b border-[#ead6cc] px-5 py-4 dark:border-white/10">
             <h2 className="font-semibold">All Categories</h2>
           </div>
 
           {loading ? (
-            <div className="p-12 text-center text-gray-500">
+            <div className="p-12 text-center text-[#8b7b72]">
               Loading categories...
             </div>
           ) : categories.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">
+            <div className="p-12 text-center text-[#8b7b72]">
               No categories found.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[800px] text-left text-sm">
-                <thead className="bg-violet-50 text-gray-600 dark:bg-[#29223F] dark:text-gray-300">
+                <thead className="bg-[#9c4526] text-white dark:bg-[#3b2b24] dark:text-white">
                   <tr>
                     <th className="px-5 py-4">Category</th>
                     <th className="px-5 py-4">Slug</th>
@@ -385,7 +385,7 @@ export default function AdminCategoriesPage() {
                   {categories.map((category) => (
                     <tr
                       key={category._id}
-                      className="hover:bg-violet-50/50 dark:hover:bg-white/5"
+                      className="hover:bg-[#602b1b]/50 dark:hover:bg-white/5"
                     >
                       <td className="px-5 py-4 font-semibold">
                         <div className="flex items-center gap-3">
@@ -396,7 +396,7 @@ export default function AdminCategoriesPage() {
                               className="h-11 w-11 rounded-lg object-cover"
                             />
                           ) : (
-                            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-violet-100 text-xl dark:bg-violet-500/20">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#9c4526] text-xl dark:bg-[#9c4526]/20">
                               📦
                             </div>
                           )}
@@ -404,11 +404,11 @@ export default function AdminCategoriesPage() {
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 text-gray-500">
+                      <td className="px-5 py-4 text-[#8b7b72]">
                         {category.slug}
                       </td>
 
-                      <td className="max-w-xs px-5 py-4 text-gray-500">
+                      <td className="max-w-xs px-5 py-4 text-[#8b7b72]">
                         {category.description || "—"}
                       </td>
 
@@ -428,7 +428,7 @@ export default function AdminCategoriesPage() {
                         <div className="flex gap-2">
                           <button
                             onClick={() => startEdit(category)}
-                            className="rounded-lg bg-violet-50 px-3 py-2 text-xs font-semibold text-violet-600 hover:bg-violet-600 hover:text-white dark:bg-violet-500/10 dark:text-violet-400"
+                            className="rounded-lg bg-[#9c4526] px-3 py-2 text-xs font-semibold text-white hover:bg-[#602b1b] hover:text-white dark:bg-[#9c4526]/10 dark:text-[#9c4526]"
                           >
                             Edit
                           </button>
@@ -454,3 +454,6 @@ export default function AdminCategoriesPage() {
     </main>
   );
 }
+
+
+

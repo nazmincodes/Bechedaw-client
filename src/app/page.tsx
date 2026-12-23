@@ -31,6 +31,7 @@ type Product = {
 
 export default function Home() {
   const [dark, setDark] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   // Products
   const [products, setProducts] = useState<Product[]>([]);
@@ -153,8 +154,8 @@ export default function Home() {
     <main
       className={`min-h-screen transition-colors duration-300 ${
         dark
-          ? "bg-[#10111d] text-white"
-          : "bg-[#f8f9ff] text-[#17172b]"
+          ? "bg-[#211a17] text-white"
+          : "bg-[#faf7f4] text-[#302621]"
       }`}
     >
       {/* NAVBAR */}
@@ -168,7 +169,7 @@ export default function Home() {
         <form
           onSubmit={handleSearch}
           className={`flex flex-col gap-3 rounded-2xl p-3 shadow-xl sm:flex-row ${
-            dark ? "bg-[#202135]" : "bg-white"
+            dark ? "bg-[#302621]" : "bg-white"
           }`}
         >
           <input
@@ -185,18 +186,77 @@ export default function Home() {
 
           <button
             type="submit"
-            className="rounded-xl bg-violet-600 px-8 py-4 text-sm font-bold text-white transition hover:bg-violet-700"
+            className="rounded-xl bg-[#9c4526] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#9c4526]"
           >
             Search Products
           </button>
         </form>
       </section>
 
-      {/* ADVANCED FILTERS */}
+      {/* PREMIUM CATEGORY GALLERY */}
+<section id="categories" className="mx-auto max-w-7xl px-5 pb-5 pt-12">
+  <div className="mb-6">
+    <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#9c4526]">Explore Collections</p>
+    <h2 className="text-3xl font-black">Shop by Category<span className="text-[#9c4526]">.</span></h2>
+    <p className="mt-2 text-sm text-gray-500">Find something you love.</p>
+  </div>
+
+  <div className="flex gap-4 overflow-x-auto pb-4">
+    {[
+      { name: "All Items", id: "", image: "" },
+      { name: "Electronics", id: "6b23949112816eaa81a8c1f7", image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400" },
+      { name: "Fashion", id: "6b2a90200f601e8ac2a8b4b3", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400" },
+      { name: "Home & Living", id: "6b2a902b0f601e8ac2a8b4b4", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400" },
+      { name: "Sports", id: "6b2a903c0f601e8ac2a8b4b6", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400" },
+      { name: "Vehicles", id: "6b2a90330f601e8ac2a8b4b5", image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400" },
+      { name: "Books", id: "6b2a90440f601e8ac2a8b4b7", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400" },
+    ].map((category) => (
+      <button
+        key={category.name}
+        type="button"
+        onClick={() => {
+          setSelectedCategory(category.id);
+          setCurrentPage(1);
+          document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+        }}
+        className={`group relative h-40 w-40 shrink-0 overflow-hidden rounded-2xl border-2 transition hover:-translate-y-1 hover:shadow-xl ${selectedCategory === category.id ? "border-[#9c4526]" : "border-transparent"}`}
+      >
+        {category.image ? (
+          <img src={category.image} alt={category.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+        ) : (
+          <div className="absolute inset-0 bg-gradient-to-br from-[#9c4526] to-[#602b1b]" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <span className="absolute bottom-4 left-3 text-left text-sm font-extrabold text-white">{category.name}</span>
+      </button>
+    ))}
+  </div>
+</section>
+      {/* FILTER TOGGLE */}
+      <section className="mx-auto max-w-7xl px-5 pt-6">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#9c4526]">Refine Your Search</p>
+            <h3 className="mt-1 text-lg font-extrabold">Find Your Perfect Product</h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowFilters(!showFilters)}
+            className="flex items-center gap-2 rounded-xl bg-[#9c4526] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#78351e]"
+          >
+            <span>☷</span>
+            Filters
+            <span>{showFilters ? "−" : "+"}</span>
+          </button>
+        </div>
+
+        {showFilters && (
+          <div className="mt-4">      {/* ADVANCED FILTERS */}
       <section className="mx-auto max-w-7xl px-5 pt-8">
         <div
           className={`rounded-2xl p-5 shadow-sm ${
-            dark ? "bg-[#202135]" : "bg-white"
+            dark ? "bg-[#302621]" : "bg-white"
           }`}
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -209,7 +269,7 @@ export default function Home() {
 
             <button
               onClick={clearFilters}
-              className="text-sm font-bold text-violet-600 hover:text-violet-700"
+              className="text-sm font-bold text-[#9c4526] hover:text-[#9c4526]"
             >
               Clear All Filters ✕
             </button>
@@ -317,32 +377,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CATEGORY FILTER */}
-      <section id="categories" className="mx-auto max-w-7xl px-5 pb-2 pt-4 scroll-mt-24">
-        <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
-          {categories.map((category) => (
-            <button
-              key={category.name}
-              type="button"
-              onClick={() => {
-                setSelectedCategory(category.id);
-                setCurrentPage(1);
-              }}
-              className={`shrink-0 rounded-full border px-5 py-3 text-sm font-medium transition-all duration-200 ${
-                selectedCategory === category.id
-                  ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-                  : dark
-                    ? "border-gray-700 bg-[#202135] text-gray-300 hover:border-violet-500 hover:text-violet-400"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700"
-              }`}
-            >
-              {category.name}
-            </button>
-          ))}
-        </div>
+          </div>
+        )}
       </section>
-
-      {/* FEATURED PRODUCTS */}
+{/* FEATURED PRODUCTS */}
       <FeaturedProducts
         dark={dark}
         products={products}
@@ -357,12 +395,12 @@ export default function Home() {
         <section className="mx-auto max-w-7xl px-5 pb-16">
           <div
             className={`flex flex-col items-center justify-between gap-4 rounded-2xl p-5 sm:flex-row ${
-              dark ? "bg-[#202135]" : "bg-white"
+              dark ? "bg-[#302621]" : "bg-white"
             }`}
           >
             <p className="text-sm text-gray-500">
               Total Products:{" "}
-              <span className="font-bold text-violet-600">
+              <span className="font-bold text-[#9c4526]">
                 {totalListings}
               </span>
               {" | "}Page {currentPage} of {totalPages}
@@ -372,7 +410,7 @@ export default function Home() {
               <button
                 onClick={() => setCurrentPage((prev) => prev - 1)}
                 disabled={currentPage <= 1}
-                className="rounded-xl border border-violet-600 px-5 py-2.5 text-sm font-bold text-violet-600 transition hover:bg-violet-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-xl border border-[#9c4526] px-5 py-2.5 text-sm font-bold text-[#9c4526] transition hover:bg-[#9c4526] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Previous
               </button>
@@ -384,7 +422,7 @@ export default function Home() {
               <button
                 onClick={() => setCurrentPage((prev) => prev + 1)}
                 disabled={currentPage >= totalPages}
-                className="rounded-xl border border-violet-600 px-5 py-2.5 text-sm font-bold text-violet-600 transition hover:bg-violet-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-xl border border-[#9c4526] px-5 py-2.5 text-sm font-bold text-[#9c4526] transition hover:bg-[#9c4526] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
               </button>
@@ -401,6 +439,10 @@ export default function Home() {
     </main>
   );
 }
+
+
+
+
 
 
 

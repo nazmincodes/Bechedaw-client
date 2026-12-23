@@ -62,73 +62,111 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
 
   const closeMenu = () => setMobileOpen(false);
 
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "Categories", href: "/#categories" },
+    { label: "Explore Products", href: "/#products" },
+    { label: "Become a Seller", href: "/#seller" },
+  ];
+
   return (
     <nav
-      className={`sticky top-0 z-50 border-b backdrop-blur-xl ${
+      className={`sticky top-0 z-50 border-b backdrop-blur-2xl transition-colors duration-300 ${
         dark
-          ? "bg-[#10111d]/95 border-white/10 text-white"
-          : "bg-white/95 border-gray-100 text-gray-900"
+          ? "border-white/10 bg-[#211a17]/95 text-white shadow-lg shadow-black/10"
+          : "border-[#ead6cc]/70 bg-white/95 text-[#30231e] shadow-[0_4px_25px_rgba(96,43,27,0.05)]"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-        {/* Logo */}
+        {/* Brand */}
         <Link
           href="/"
           onClick={closeMenu}
-          className="shrink-0 text-2xl font-extrabold tracking-tight"
+          className="group flex shrink-0 items-center gap-2.5"
         >
-          Beche<span className="text-violet-600">daw.</span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#78351e] via-[#9c4526] to-[#c58f78] text-xl font-black text-white shadow-lg shadow-[#9c4526]/20 transition duration-300 group-hover:-rotate-6 group-hover:scale-105">
+            B
+          </span>
+
+          <span className="flex flex-col">
+            <span className="text-[25px] font-black leading-none tracking-tight">
+              Beche<span className="text-[#9c4526]">daw.</span>
+            </span>
+            <span
+              className={`mt-1 text-[10px] font-semibold tracking-[0.17em] ${
+                dark ? "text-white/50" : "text-[#8b7b72]"
+              }`}
+            >
+              BUY • SELL • REPEAT
+            </span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-8">
-          <Link href="/" className="text-violet-600">
-            Home
-          </Link>
-
-          <Link href="/#categories" className="transition hover:text-violet-600">
-            Categories
-          </Link>
-
-          <Link href="/#products" className="transition hover:text-violet-600">
-            Explore Products
-          </Link>
-
-          <Link href="/#seller" className="transition hover:text-violet-600">
-            Become a Seller
-          </Link>
+        <div className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link, index) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`group relative rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-200 ${
+                dark
+                  ? "text-white/70 hover:bg-white/10 hover:text-white"
+                  : "text-[#62534b] hover:bg-[#9c4526]/[0.07] hover:text-[#9c4526]"
+              }`}
+            >
+              {link.label}
+              {index === 0 && (
+                <span className="absolute bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-[#9c4526]" />
+              )}
+            </Link>
+          ))}
         </div>
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 lg:flex">
           <button
             onClick={() => setDark(!dark)}
-            className={`rounded-full border px-3 py-2 text-sm transition ${
+            aria-label="Toggle theme"
+            className={`flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition ${
               dark
-                ? "border-white/20 bg-white/10 hover:bg-white/20"
-                : "border-gray-200 bg-gray-50 hover:bg-gray-100"
+                ? "border-white/15 bg-white/[0.06] text-white/80 hover:bg-white/10"
+                : "border-[#ead6cc] bg-[#faf7f4] text-[#62534b] hover:border-[#9c4526]/40 hover:text-[#9c4526]"
             }`}
           >
-            {dark ? "☀️ Light" : "🌙 Dark"}
+            <span>{dark ? "☀️" : "🌙"}</span>
+            {dark ? "Light" : "Dark"}
           </button>
 
           {user ? (
             <>
-              <span className="max-w-32 truncate text-sm font-bold">
-                Hi, {user.name}
-              </span>
+              <div className="flex max-w-[145px] items-center gap-2">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#78351e] to-[#c58f78] text-sm font-bold text-white">
+                  {user.name?.charAt(0)?.toUpperCase() || "U"}
+                </div>
+                <span
+                  className={`truncate text-sm font-bold ${
+                    dark ? "text-white/90" : "text-[#30231e]"
+                  }`}
+                >
+                  {user.name}
+                </span>
+              </div>
 
               <Link
                 href="/dashboard"
-                className="rounded-full bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+                className="rounded-full bg-gradient-to-r from-[#78351e] to-[#9c4526] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#9c4526]/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#9c4526]/30"
               >
                 Dashboard
               </Link>
 
               <button
                 onClick={handleLogout}
-                className="rounded-full bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600"
+                className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+                  dark
+                    ? "border-white/15 text-white/75 hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300"
+                    : "border-[#ead6cc] text-[#8b5140] hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                }`}
               >
                 Logout
               </button>
@@ -136,9 +174,9 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+              className="rounded-full bg-gradient-to-r from-[#78351e] to-[#9c4526] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#9c4526]/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#9c4526]/30"
             >
-              Sign In
+              Sign In <span className="ml-1">→</span>
             </Link>
           )}
         </div>
@@ -148,10 +186,10 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
           <button
             onClick={() => setDark(!dark)}
             aria-label="Toggle theme"
-            className={`rounded-full border px-3 py-2 text-sm ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition ${
               dark
-                ? "border-white/20 bg-white/10"
-                : "border-gray-200 bg-gray-50"
+                ? "border-white/15 bg-white/[0.06] hover:bg-white/10"
+                : "border-[#ead6cc] bg-[#faf7f4] hover:bg-[#9c4526]/10"
             }`}
           >
             {dark ? "☀️" : "🌙"}
@@ -161,10 +199,10 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className={`flex h-10 w-10 items-center justify-center rounded-xl border text-xl ${
+            className={`flex h-10 w-10 items-center justify-center rounded-xl border text-lg transition ${
               dark
-                ? "border-white/20 bg-white/10"
-                : "border-gray-200 bg-gray-50"
+                ? "border-white/15 bg-white/[0.06] hover:bg-white/10"
+                : "border-[#ead6cc] bg-[#faf7f4] text-[#9c4526] hover:bg-[#9c4526]/10"
             }`}
           >
             {mobileOpen ? "✕" : "☰"}
@@ -175,65 +213,69 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
       {/* Mobile Menu */}
       {mobileOpen && (
         <div
-          className={`border-t px-4 pb-5 pt-3 lg:hidden ${
+          className={`border-t px-4 pb-5 pt-4 shadow-xl lg:hidden ${
             dark
-              ? "border-white/10 bg-[#10111d]"
-              : "border-gray-100 bg-white"
+              ? "border-white/10 bg-[#211a17]"
+              : "border-[#ead6cc]/70 bg-white"
           }`}
         >
-          <div className="flex flex-col gap-1 text-sm font-medium">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className={`rounded-xl px-4 py-3.5 text-sm font-semibold transition ${
+                  dark
+                    ? "text-white/75 hover:bg-white/10 hover:text-white"
+                    : "text-[#62534b] hover:bg-[#9c4526]/[0.07] hover:text-[#9c4526]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
 
-            <Link
-              href="/"
-              onClick={closeMenu}
-              className="rounded-lg px-4 py-3 text-violet-600 hover:bg-violet-500/10"
-            >
-              Home
-            </Link>
-
-            <Link
-              href="/#categories"
-              onClick={closeMenu}
-              className="rounded-lg px-4 py-3 hover:bg-violet-500/10"
-            >
-              Categories
-            </Link>
-
-            <Link
-              href="/#products"
-              onClick={closeMenu}
-              className="rounded-lg px-4 py-3 hover:bg-violet-500/10"
-            >
-              Explore Products
-            </Link>
-
-            <Link
-              href="/#seller"
-              onClick={closeMenu}
-              className="rounded-lg px-4 py-3 hover:bg-violet-500/10"
-            >
-              Become a Seller
-            </Link>
-
-            <div className="my-2 border-t border-gray-500/20" />
+            <div
+              className={`my-2 border-t ${
+                dark ? "border-white/10" : "border-[#ead6cc]"
+              }`}
+            />
 
             {user ? (
               <>
-                <p className="px-4 py-2 font-bold">
-                  Hi, {user.name}
-                </p>
+                <div className="flex items-center gap-3 px-4 py-2">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#78351e] to-[#c58f78] font-bold text-white">
+                    {user.name?.charAt(0)?.toUpperCase() || "U"}
+                  </div>
+                  <div className="min-w-0">
+                    <p
+                      className={`text-sm font-bold ${
+                        dark ? "text-white" : "text-[#30231e]"
+                      }`}
+                    >
+                      {user.name}
+                    </p>
+                    <p
+                      className={`truncate text-xs ${
+                        dark ? "text-white/45" : "text-[#8b7b72]"
+                      }`}
+                    >
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
 
                 <Link
                   href="/dashboard"
                   onClick={closeMenu}
-                  className="rounded-full bg-violet-600 px-4 py-3 text-center font-semibold text-white"
+                  className="mt-2 rounded-full bg-gradient-to-r from-[#78351e] to-[#9c4526] px-5 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#9c4526]/20"
                 >
-                  Dashboard
+                  Go to Dashboard →
                 </Link>
 
                 <button
                   onClick={handleLogout}
-                  className="mt-2 rounded-full bg-red-500 px-4 py-3 font-semibold text-white"
+                  className="mt-2 rounded-full border border-red-500/20 px-5 py-3.5 text-sm font-semibold text-red-500 transition hover:bg-red-500/10"
                 >
                   Logout
                 </button>
@@ -242,9 +284,9 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
               <Link
                 href="/login"
                 onClick={closeMenu}
-                className="rounded-full bg-violet-600 px-4 py-3 text-center font-semibold text-white"
+                className="mt-2 rounded-full bg-gradient-to-r from-[#78351e] to-[#9c4526] px-5 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#9c4526]/20"
               >
-                Sign In
+                Sign In →
               </Link>
             )}
           </div>

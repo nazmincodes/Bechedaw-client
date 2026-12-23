@@ -191,14 +191,14 @@ export default function AdminListingsPage() {
         return "bg-blue-100 text-blue-700";
 
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-[#f3e7df] text-[#62534b]";
     }
   };
 
   if (loading && listings.length === 0) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="text-lg font-semibold text-gray-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="text-lg font-semibold text-[#62534b]">
           Loading listings...
         </p>
       </div>
@@ -206,28 +206,28 @@ export default function AdminListingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-10">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-purple-600">
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[#9c4526]">
               Admin Panel
             </p>
 
-            <h1 className="text-3xl font-extrabold text-gray-900">
+            <h1 className="text-3xl font-extrabold text-[#30231e]">
               Listing Management
             </h1>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-[#8b7b72]">
               Review, approve and manage marketplace listings.
             </p>
           </div>
 
           <Link
             href="/dashboard"
-            className="w-fit rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-100"
+            className="w-fit rounded-xl border border-[#ead6cc] bg-white px-5 py-3 font-semibold text-[#62534b] transition hover:bg-[#f3e7df]"
           >
             ← Dashboard
           </Link>
@@ -236,8 +236,8 @@ export default function AdminListingsPage() {
         {/* Statistics */}
         <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Pending Listings
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-amber-600">
@@ -245,8 +245,8 @@ export default function AdminListingsPage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Approved Listings
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-green-600">
@@ -254,8 +254,8 @@ export default function AdminListingsPage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Rejected Listings
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-red-600">
@@ -266,7 +266,7 @@ export default function AdminListingsPage() {
         </div>
 
         {/* Search and Filter */}
-        <div className="mb-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-[#ead6cc] bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row">
 
             <input
@@ -274,13 +274,13 @@ export default function AdminListingsPage() {
               placeholder="Search listings by title or description..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-gray-700 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+              className="flex-1 rounded-xl border border-[#ead6cc] px-4 py-3 text-[#62534b] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
             />
 
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="rounded-xl border border-gray-200 px-4 py-3 text-gray-700 outline-none focus:border-purple-500"
+              className="rounded-xl border border-[#ead6cc] px-4 py-3 text-[#62534b] outline-none focus:border-[#9c4526]"
             >
               <option value="ALL">All Listings</option>
               <option value="PENDING">Pending</option>
@@ -291,7 +291,7 @@ export default function AdminListingsPage() {
 
             <button
               onClick={fetchListings}
-              className="rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white transition hover:bg-purple-700"
+              className="rounded-xl bg-[#9c4526] px-6 py-3 font-semibold text-white transition hover:bg-[#602b1b]"
             >
               Refresh
             </button>
@@ -310,22 +310,22 @@ export default function AdminListingsPage() {
         <div className="space-y-5">
 
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-[#30231e]">
               All Listings
             </h2>
 
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-[#8b7b72]">
               {listings.length} listings found
             </span>
           </div>
 
           {listings.length === 0 ? (
-            <div className="rounded-2xl border border-gray-100 bg-white py-16 text-center shadow-sm">
+            <div className="rounded-2xl border border-[#ead6cc] bg-white py-16 text-center shadow-sm">
               <div className="mb-3 text-5xl">📦</div>
-              <h3 className="text-xl font-bold text-gray-800">
+              <h3 className="text-xl font-bold text-[#30231e]">
                 No listings found
               </h3>
-              <p className="mt-2 text-gray-500">
+              <p className="mt-2 text-[#8b7b72]">
                 There are no listings matching your search.
               </p>
             </div>
@@ -333,12 +333,12 @@ export default function AdminListingsPage() {
             listings.map((listing) => (
               <div
                 key={listing._id}
-                className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-[#ead6cc] bg-white shadow-sm transition hover:shadow-md"
               >
                 <div className="flex flex-col md:flex-row">
 
                   {/* Product Image */}
-                  <div className="h-56 w-full bg-gray-100 md:h-auto md:w-64 md:shrink-0">
+                  <div className="h-56 w-full bg-[#f3e7df] md:h-auto md:w-64 md:shrink-0">
                     {listing.images?.[0] ? (
                       <img
                         src={listing.images[0]}
@@ -366,44 +366,44 @@ export default function AdminListingsPage() {
                           {listing.status}
                         </span>
 
-                        <span className="text-sm text-gray-400">
+                        <span className="text-sm text-[#a18f85]">
                           {new Date(listing.createdAt).toLocaleDateString()}
                         </span>
 
                       </div>
 
-                      <h3 className="text-xl font-bold text-gray-900">
+                      <h3 className="text-xl font-bold text-[#30231e]">
                         {listing.title}
                       </h3>
 
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
+                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#8b7b72]">
                         {listing.description}
                       </p>
 
-                      <p className="mt-3 text-2xl font-extrabold text-purple-700">
+                      <p className="mt-3 text-2xl font-extrabold text-[#9c4526]">
                         ৳{listing.price.toLocaleString()}
                       </p>
 
                       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                        <span className="rounded-lg bg-gray-100 px-3 py-2 text-gray-600">
+                        <span className="rounded-lg bg-[#f3e7df] px-3 py-2 text-[#62534b]">
                           {listing.category?.name || "Uncategorized"}
                         </span>
 
-                        <span className="rounded-lg bg-gray-100 px-3 py-2 text-gray-600">
+                        <span className="rounded-lg bg-[#f3e7df] px-3 py-2 text-[#62534b]">
                           {listing.condition}
                         </span>
 
-                        <span className="rounded-lg bg-gray-100 px-3 py-2 text-gray-600">
+                        <span className="rounded-lg bg-[#f3e7df] px-3 py-2 text-[#62534b]">
                           📍 {listing.location}
                         </span>
                       </div>
 
-                      <div className="mt-4 rounded-xl bg-gray-50 p-3">
-                        <p className="text-sm font-semibold text-gray-800">
+                      <div className="mt-4 rounded-xl bg-[#faf7f4] p-3">
+                        <p className="text-sm font-semibold text-[#30231e]">
                           Seller: {listing.seller?.name || "Unknown"}
                         </p>
 
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#8b7b72]">
                           {listing.seller?.email || ""}
                         </p>
                       </div>
@@ -452,3 +452,4 @@ export default function AdminListingsPage() {
     </div>
   );
 }
+

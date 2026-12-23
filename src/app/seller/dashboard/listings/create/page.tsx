@@ -126,27 +126,27 @@ export default function CreateListingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-4xl">
 
         {/* Header */}
         <div className="mb-8">
           <Link
             href="/seller/dashboard/listings"
-            className="text-sm font-semibold text-violet-600 hover:text-violet-800"
+            className="text-sm font-semibold text-[#9c4526] hover:text-[#9c4526]"
           >
             ← Back to My Listings
           </Link>
 
-          <p className="mt-6 text-sm font-bold tracking-wider text-violet-600">
+          <p className="mt-6 text-sm font-bold tracking-wider text-[#9c4526]">
             SELLER PANEL
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold text-gray-900">
+          <h1 className="mt-2 text-3xl font-extrabold text-[#30231e]">
             Add New Product
           </h1>
 
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-[#8b7b72]">
             Fill in the details below to list your product.
           </p>
         </div>
@@ -154,7 +154,7 @@ export default function CreateListingPage() {
         {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-9"
+          className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm sm:p-9"
         >
           {error && (
             <div className="mb-6 rounded-xl bg-red-50 p-4 text-sm font-medium text-red-600">
@@ -166,7 +166,7 @@ export default function CreateListingPage() {
 
             {/* Product Title */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Product Title *
               </label>
 
@@ -176,13 +176,13 @@ export default function CreateListingPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Example: Samsung Galaxy A52"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Description */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Product Description *
               </label>
 
@@ -192,14 +192,14 @@ export default function CreateListingPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe your product..."
-                className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full resize-none rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Price and Condition */}
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-bold text-gray-700">
+                <label className="mb-2 block text-sm font-bold text-[#62534b]">
                   Price (BDT) *
                 </label>
 
@@ -210,19 +210,19 @@ export default function CreateListingPage() {
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="Enter price"
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-gray-700">
+                <label className="mb-2 block text-sm font-bold text-[#62534b]">
                   Product Condition *
                 </label>
 
                 <select
                   value={condition}
                   onChange={(e) => setCondition(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 text-[#30231e] outline-none focus:border-[#9c4526]"
                 >
                   <option value="NEW">New</option>
                   <option value="LIKE_NEW">Like New</option>
@@ -234,7 +234,7 @@ export default function CreateListingPage() {
 
             {/* Category */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Category *
               </label>
 
@@ -243,7 +243,7 @@ export default function CreateListingPage() {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 disabled={categoryLoading || categories.length === 0}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none focus:border-violet-500"
+                className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 text-[#30231e] outline-none focus:border-[#9c4526]"
               >
                 <option value="">
                   {categoryLoading
@@ -267,7 +267,7 @@ export default function CreateListingPage() {
 
             {/* Location */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Location *
               </label>
 
@@ -277,13 +277,13 @@ export default function CreateListingPage() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Example: Jatrabari, Dhaka"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Images */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Product Image URLs
               </label>
 
@@ -292,20 +292,20 @@ export default function CreateListingPage() {
                 value={images}
                 onChange={(e) => setImages(e.target.value)}
                 placeholder="Paste image URL here. Use commas to add multiple images."
-                className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full resize-none rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
 
-              <p className="mt-2 text-xs text-gray-400">
+              <p className="mt-2 text-xs text-[#a18f85]">
                 Add image URLs separated by commas. You can leave this empty for now.
               </p>
             </div>
           </div>
 
           {/* Buttons */}
-          <div className="mt-9 flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:justify-end">
+          <div className="mt-9 flex flex-col-reverse gap-3 border-t border-[#ead6cc] pt-6 sm:flex-row sm:justify-end">
             <Link
               href="/seller/dashboard/listings"
-              className="rounded-xl border border-gray-200 px-6 py-3 text-center font-semibold text-gray-700 transition hover:bg-gray-50"
+              className="rounded-xl border border-[#ead6cc] px-6 py-3 text-center font-semibold text-[#62534b] transition hover:bg-[#faf7f4]"
             >
               Cancel
             </Link>
@@ -313,13 +313,13 @@ export default function CreateListingPage() {
             <button
               type="submit"
               disabled={loading || categoryLoading || categories.length === 0}
-              className="rounded-xl bg-violet-600 px-8 py-3 font-bold text-white shadow-md transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-[#9c4526] px-8 py-3 font-bold text-white shadow-md transition hover:bg-[#602b1b] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Submitting..." : "Submit Product"}
             </button>
           </div>
 
-          <p className="mt-5 text-center text-xs text-gray-400">
+          <p className="mt-5 text-center text-xs text-[#a18f85]">
             Your product will remain pending until an admin approves it.
           </p>
         </form>
@@ -327,3 +327,4 @@ export default function CreateListingPage() {
     </div>
   );
 }
+

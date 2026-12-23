@@ -77,36 +77,36 @@ export default function SellerApplyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-12">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-12">
       <div className="mx-auto max-w-3xl">
 
         {/* Header */}
         <div className="mb-8 text-center">
           <Link
             href="/"
-            className="text-2xl font-extrabold text-violet-700"
+            className="text-2xl font-extrabold text-white"
           >
             Bechedaw
           </Link>
 
-          <h1 className="mt-8 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h1 className="mt-8 text-3xl font-extrabold text-[#30231e] sm:text-4xl">
             Become a Seller
           </h1>
 
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-[#8b7b72]">
             Complete the form below to apply for a seller account.
           </p>
         </div>
 
         {/* Form Card */}
-        <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-lg sm:p-10">
+        <div className="rounded-3xl border border-[#ead6cc] bg-white p-6 shadow-lg sm:p-10">
 
-          <div className="mb-8 rounded-2xl bg-violet-50 p-5">
-            <h2 className="font-bold text-violet-800">
+          <div className="mb-8 rounded-2xl bg-[#9c4526] p-5">
+            <h2 className="font-bold text-white">
               Seller Application
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-violet-600">
+            <p className="mt-2 text-sm leading-6 text-white">
               Provide your business information. Our admin team will
               review your application before activating your seller account.
             </p>
@@ -131,7 +131,7 @@ export default function SellerApplyPage() {
 
             {/* Business Name */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Business Name
               </label>
 
@@ -141,13 +141,13 @@ export default function SellerApplyPage() {
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder="Enter your business name"
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Phone */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Phone Number
               </label>
 
@@ -157,13 +157,13 @@ export default function SellerApplyPage() {
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Enter your phone number"
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Address */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Business Address
               </label>
 
@@ -173,13 +173,13 @@ export default function SellerApplyPage() {
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Enter your business address"
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
             {/* Description */}
             <div>
-              <label className="mb-2 block text-sm font-bold text-gray-700">
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">
                 Business Description
               </label>
 
@@ -189,7 +189,7 @@ export default function SellerApplyPage() {
                 placeholder="Tell us about your business..."
                 rows={5}
                 required
-                className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full resize-none rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
             </div>
 
@@ -197,14 +197,14 @@ export default function SellerApplyPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-gradient-to-r from-violet-700 to-indigo-600 py-4 font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-[#9c4526] to-[#602b1b] py-4 font-bold text-white shadow-lg shadow-[#9c4526] transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Submitting..." : "Submit Application →"}
             </button>
 
             <Link
               href="/"
-              className="block text-center text-sm font-semibold text-gray-500 transition hover:text-violet-600"
+              className="block text-center text-sm font-semibold text-[#8b7b72] transition hover:text-white"
             >
               Back to Home
             </Link>
@@ -215,3 +215,4 @@ export default function SellerApplyPage() {
     </div>
   );
 }
+

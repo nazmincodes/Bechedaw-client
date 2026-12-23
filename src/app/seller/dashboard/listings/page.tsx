@@ -105,16 +105,16 @@ export default function SellerListingsPage() {
       case "REJECTED":
         return "bg-red-100 text-red-700";
       case "SOLD":
-        return "bg-blue-100 text-blue-700";
+        return "bg-[#f3e7df] text-[#9c4526]";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-[#f3e7df] text-[#62534b]";
     }
   };
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="text-lg font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="text-lg font-semibold text-[#9c4526]">
           Loading Your Listings...
         </p>
       </div>
@@ -122,21 +122,21 @@ export default function SellerListingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="mb-2 text-sm font-bold text-violet-600">
+            <p className="mb-2 text-sm font-bold text-[#9c4526]">
               SELLER PANEL
             </p>
 
-            <h1 className="text-3xl font-extrabold text-gray-900">
+            <h1 className="text-3xl font-extrabold text-[#30231e]">
               My Listings
             </h1>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-[#8b7b72]">
               Manage all your products in one place.
             </p>
           </div>
@@ -144,14 +144,14 @@ export default function SellerListingsPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/seller/dashboard"
-              className="rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:border-violet-500 hover:text-violet-600"
+              className="rounded-xl border border-[#ead6cc] bg-white px-5 py-3 font-semibold text-[#62534b] transition hover:border-[#9c4526] hover:text-[#9c4526]"
             >
               Back to Dashboard
             </Link>
 
             <Link
              href="/seller/dashboard/listings/create"
-              className="rounded-xl bg-violet-600 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-violet-700"
+              className="rounded-xl bg-[#9c4526] px-5 py-3 font-semibold text-white shadow-md transition hover:bg-[#602b1b]"
             >
               + Add New Listing
             </Link>
@@ -171,7 +171,7 @@ export default function SellerListingsPage() {
             {
               label: "Total Listings",
               value: listings.length,
-              color: "text-gray-900",
+              color: "text-[#30231e]",
             },
             {
               label: "Approved",
@@ -197,9 +197,9 @@ export default function SellerListingsPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm"
             >
-              <p className="text-sm font-medium text-gray-500">
+              <p className="text-sm font-medium text-[#8b7b72]">
                 {stat.label}
               </p>
 
@@ -213,26 +213,26 @@ export default function SellerListingsPage() {
         </div>
 
         {/* Product Listings */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="mb-7 text-2xl font-bold text-gray-900">
+        <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="mb-7 text-2xl font-bold text-[#30231e]">
             Your Products
           </h2>
 
           {listings.length === 0 ? (
-            <div className="rounded-xl bg-gray-50 py-16 text-center">
+            <div className="rounded-xl bg-[#faf7f4] py-16 text-center">
               <p className="text-4xl">📦</p>
 
-              <h3 className="mt-4 text-xl font-bold text-gray-800">
+              <h3 className="mt-4 text-xl font-bold text-[#30231e]">
                 No Listings Yet
               </h3>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#8b7b72]">
                 Start selling by adding your first product.
               </p>
 
               <Link
                 href="/seller/dashboard/listings/create"
-                className="mt-6 inline-block rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white hover:bg-violet-700"
+                className="mt-6 inline-block rounded-xl bg-[#9c4526] px-6 py-3 font-semibold text-white hover:bg-[#602b1b]"
               >
                 Add Your First Product
               </Link>
@@ -242,7 +242,7 @@ export default function SellerListingsPage() {
               {listings.map((listing) => (
                 <div
                   key={listing._id}
-                  className="flex flex-col gap-5 rounded-2xl border border-gray-100 p-5 transition hover:border-violet-200 md:flex-row md:items-center"
+                  className="flex flex-col gap-5 rounded-2xl border border-[#ead6cc] p-5 transition hover:border-[#9c4526] md:flex-row md:items-center"
                 >
                   {/* Product Image */}
                   {listing.images?.[0] ? (
@@ -252,22 +252,22 @@ export default function SellerListingsPage() {
                       className="h-32 w-full rounded-xl object-cover md:w-36"
                     />
                   ) : (
-                    <div className="flex h-32 w-full items-center justify-center rounded-xl bg-violet-50 text-4xl md:w-36">
+                    <div className="flex h-32 w-full items-center justify-center rounded-xl bg-[#9c4526] text-4xl md:w-36">
                       📦
                     </div>
                   )}
 
                   {/* Product Information */}
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-gray-900">
+                    <h3 className="text-lg font-bold text-[#30231e]">
                       {listing.title}
                     </h3>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-[#8b7b72]">
                       {listing.condition} · {listing.location}
                     </p>
 
-                    <p className="mt-2 text-xl font-extrabold text-violet-600">
+                    <p className="mt-2 text-xl font-extrabold text-[#9c4526]">
                       ৳{listing.price?.toLocaleString()}
                     </p>
 
@@ -285,7 +285,7 @@ export default function SellerListingsPage() {
                     {listing.status === "PENDING" && (
                       <Link
                         href={`/seller/dashboard/listings/edit/${listing._id}`}
-                        className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                        className="rounded-xl bg-[#9c4526] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#602b1b]"
                       >
                         Edit
                       </Link>
@@ -307,3 +307,4 @@ export default function SellerListingsPage() {
     </div>
   );
 }
+

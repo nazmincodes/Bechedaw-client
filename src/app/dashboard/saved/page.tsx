@@ -116,8 +116,8 @@ export default function SavedItemsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
-        <p className="font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4] dark:bg-gray-950">
+        <p className="font-semibold text-[#9c4526]">
           Loading saved items...
         </p>
       </div>
@@ -125,32 +125,32 @@ export default function SavedItemsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-5 py-10 dark:bg-gray-950">
+    <div className="min-h-screen bg-[#faf7f4] px-5 py-10 dark:bg-gray-950">
       <div className="mx-auto max-w-6xl">
 
         <Link
           href="/dashboard"
-          className="text-sm font-semibold text-violet-600 hover:underline"
+          className="text-sm font-semibold text-[#9c4526] hover:underline"
         >
           ← Back to Dashboard
         </Link>
 
         <div className="mb-8 mt-5">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl font-bold text-[#30231e] dark:text-white">
             Saved Items
           </h1>
 
-          <p className="mt-2 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-[#8b7b72] dark:text-[#a18f85]">
             Products you have saved for later.
           </p>
         </div>
 
         <div className="mb-7 rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-900">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
             Total Saved Products
           </p>
 
-          <h2 className="mt-2 text-3xl font-bold text-violet-600">
+          <h2 className="mt-2 text-3xl font-bold text-[#9c4526]">
             {savedItems.length}
           </h2>
         </div>
@@ -165,17 +165,17 @@ export default function SavedItemsPage() {
           <div className="rounded-2xl bg-white px-6 py-16 text-center shadow-sm dark:bg-gray-900">
             <div className="mb-4 text-5xl">❤️</div>
 
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-[#30231e] dark:text-white">
               No Saved Items Yet
             </h2>
 
-            <p className="mt-2 text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-[#8b7b72] dark:text-[#a18f85]">
               Save products you like and find them here later.
             </p>
 
             <Link
               href="/"
-              className="mt-6 inline-block rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white hover:bg-violet-700"
+              className="mt-6 inline-block rounded-xl bg-[#9c4526] px-6 py-3 font-semibold text-white hover:bg-[#602b1b]"
             >
               Explore Products
             </Link>
@@ -192,7 +192,7 @@ export default function SavedItemsPage() {
                   key={item._id}
                   className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-gray-900"
                 >
-                  <div className="relative h-52 bg-gray-100 dark:bg-gray-800">
+                  <div className="relative h-52 bg-[#f3e7df] dark:bg-gray-800">
                     {product.images?.[0] ? (
                       <img
                         src={product.images[0]}
@@ -211,15 +211,15 @@ export default function SavedItemsPage() {
                   </div>
 
                   <div className="p-5">
-                    <h2 className="truncate text-lg font-bold text-gray-900 dark:text-white">
+                    <h2 className="truncate text-lg font-bold text-[#30231e] dark:text-white">
                       {product.title}
                     </h2>
 
-                    <p className="mt-2 text-xl font-bold text-violet-600">
+                    <p className="mt-2 text-xl font-bold text-[#9c4526]">
                       ৳{product.price.toLocaleString("en-BD")}
                     </p>
 
-                    <div className="mt-3 space-y-1 text-sm text-gray-500 dark:text-gray-400">
+                    <div className="mt-3 space-y-1 text-sm text-[#8b7b72] dark:text-[#a18f85]">
                       <p>Condition: {product.condition}</p>
                       <p>Location: {product.location}</p>
                     </div>
@@ -245,3 +245,5 @@ export default function SavedItemsPage() {
     </div>
   );
 }
+
+

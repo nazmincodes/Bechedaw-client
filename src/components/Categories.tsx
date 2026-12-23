@@ -65,7 +65,7 @@ export default function Categories({
     <section id="categories" className="mx-auto max-w-7xl px-5 py-20">
       <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-sm font-bold uppercase tracking-widest text-violet-600">
+          <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#9c4526]">
             Explore Collections
           </p>
 
@@ -81,7 +81,7 @@ export default function Categories({
           </p>
         </div>
 
-        <a href="#products" className="text-sm font-bold text-violet-600">
+        <a href="#products" className="text-sm font-bold text-[#9c4526]">
           Explore All →
         </a>
       </div>
@@ -98,7 +98,7 @@ export default function Categories({
               });
             }}
             className={`group relative h-64 cursor-pointer overflow-hidden rounded-2xl ${selectedCategory === category._id && category._id
-              ? "ring-4 ring-violet-600"
+              ? "ring-4 ring-[#9c4526]"
               : ""
               }`}
           >
@@ -130,7 +130,7 @@ export default function Categories({
               behavior: "smooth",
             });
           }}
-          className="rounded-full bg-purple-600 px-6 py-3 text-white transition hover:bg-purple-700"
+          className="rounded-full bg-[#9c4526] px-6 py-3 text-white transition hover:bg-[#9c4526]"
         >
           View All Products
         </button>

@@ -111,22 +111,22 @@ function ProductDetailsContent() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7f7fc]">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#d9b8a9] border-t-[#9c4526]" />
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7fc]">
-        <h2 className="text-3xl font-bold text-gray-900">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#faf7f4]">
+        <h2 className="text-3xl font-bold text-[#30231e]">
           Product Not Found
         </h2>
-        <p className="mt-3 text-gray-500">{error}</p>
+        <p className="mt-3 text-[#8b7b72]">{error}</p>
         <button
           onClick={() => router.push("/")}
-          className="mt-6 rounded-xl bg-violet-600 px-7 py-3 font-bold text-white"
+          className="mt-6 rounded-xl bg-[#9c4526] px-7 py-3 font-bold text-white"
         >
           Back to Home
         </button>
@@ -135,21 +135,21 @@ function ProductDetailsContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f7fc] pb-20">
+    <main className="min-h-screen bg-[#faf7f4] pb-20">
 
       {/* Top Navigation */}
-      <div className="border-b border-gray-200 bg-white">
+      <div className="border-b border-[#ead6cc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
           <button
             onClick={() => router.push("/")}
-            className="text-xl font-extrabold tracking-tight text-violet-700"
+            className="text-xl font-extrabold tracking-tight text-[#78351e]"
           >
-            Bechedaw<span className="text-gray-900">.</span>
+            Bechedaw<span className="text-[#30231e]">.</span>
           </button>
 
           <button
             onClick={() => router.push("/")}
-            className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-bold text-gray-700 transition hover:border-violet-500 hover:text-violet-600"
+            className="rounded-xl border border-[#ead6cc] px-5 py-2.5 text-sm font-bold text-[#62534b] transition hover:border-[#a95738] hover:text-[#9c4526]"
           >
             ← Back to Shop
           </button>
@@ -159,10 +159,10 @@ function ProductDetailsContent() {
       <div className="mx-auto max-w-7xl px-5 pt-10">
 
         {/* Breadcrumb */}
-        <div className="mb-7 text-sm text-gray-500">
+        <div className="mb-7 text-sm text-[#8b7b72]">
           Home <span className="mx-2">/</span>
           Products <span className="mx-2">/</span>
-          <span className="font-semibold text-violet-600">
+          <span className="font-semibold text-[#9c4526]">
             {product.title}
           </span>
         </div>
@@ -171,8 +171,8 @@ function ProductDetailsContent() {
         <div className="grid gap-8 lg:grid-cols-2">
 
           {/* Product Image */}
-          <div className="overflow-hidden rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-            <div className="relative overflow-hidden rounded-2xl bg-gray-100">
+          <div className="overflow-hidden rounded-3xl border border-[#ead6cc] bg-white p-4 shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl bg-[#f3e7df]">
               <img
                 src={
                   product.images?.[0] ||
@@ -186,13 +186,13 @@ function ProductDetailsContent() {
                 className="h-[350px] w-full object-cover transition duration-500 hover:scale-105 sm:h-[480px]"
               />
 
-              <span className="absolute left-5 top-5 rounded-full bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-lg">
+              <span className="absolute left-5 top-5 rounded-full bg-[#9c4526] px-4 py-2 text-xs font-bold text-white shadow-lg">
                 {product.condition}
               </span>
             </div>
 
             <div className="mt-4 flex items-center justify-between px-2">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[#8b7b72]">
                 <span className="mr-2">📍</span>
                 {product.location}
               </p>
@@ -204,52 +204,52 @@ function ProductDetailsContent() {
           </div>
 
           {/* Product Information */}
-          <div className="flex flex-col justify-center rounded-3xl border border-gray-100 bg-white p-7 shadow-sm sm:p-10">
+          <div className="flex flex-col justify-center rounded-3xl border border-[#ead6cc] bg-white p-7 shadow-sm sm:p-10">
 
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-violet-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-violet-700">
+              <span className="rounded-full bg-[#f8f1ed] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#78351e]">
                 {product.category?.name || "General"}
               </span>
 
-              <span className="text-xs font-semibold text-gray-400">
+              <span className="text-xs font-semibold text-[#a18f85]">
                 Pre-Owned Product
               </span>
             </div>
 
-            <h1 className="mt-7 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
+            <h1 className="mt-7 text-3xl font-extrabold leading-tight text-[#30231e] sm:text-4xl">
               {product.title}
             </h1>
 
-            <p className="mt-5 text-3xl font-extrabold text-violet-600">
+            <p className="mt-5 text-3xl font-extrabold text-[#9c4526]">
               ৳ {product.price.toLocaleString("en-BD")}
             </p>
 
-            <div className="my-7 border-t border-gray-100" />
+            <div className="my-7 border-t border-[#ead6cc]" />
 
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-[#30231e]">
               Product Description
             </h3>
 
-            <p className="mt-3 whitespace-pre-line leading-8 text-gray-500">
+            <p className="mt-3 whitespace-pre-line leading-8 text-[#8b7b72]">
               {product.description}
             </p>
 
             {/* Seller Card */}
-            <div className="mt-8 rounded-2xl bg-[#f7f6ff] p-5">
-              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-gray-400">
+            <div className="mt-8 rounded-2xl bg-[#f8f1ed] p-5">
+              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-[#a18f85]">
                 Seller Information
               </p>
 
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-100 text-xl">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ead6cc] text-xl">
                   👤
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-gray-900">
+                  <h4 className="font-bold text-[#30231e]">
                     {product.seller?.name || "Seller"}
                   </h4>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[#8b7b72]">
                     Verified Marketplace Seller
                   </p>
                 </div>
@@ -260,10 +260,10 @@ function ProductDetailsContent() {
         </div>
 
         {/* Order Section - Full Width */}
-        <section className="mt-10 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+        <section className="mt-10 overflow-hidden rounded-3xl border border-[#ead6cc] bg-white shadow-sm">
 
-          <div className="border-b border-gray-100 bg-gradient-to-r from-violet-700 to-indigo-600 px-7 py-7 sm:px-10">
-            <p className="text-sm font-semibold text-violet-200">
+          <div className="border-b border-[#ead6cc] bg-gradient-to-r from-[#78351e] to-[#9c4526] px-7 py-7 sm:px-10">
+            <p className="text-sm font-semibold text-[#d9b8a9]">
               READY TO BUY?
             </p>
 
@@ -271,7 +271,7 @@ function ProductDetailsContent() {
               Place Your Order
             </h2>
 
-            <p className="mt-2 text-sm text-violet-100">
+            <p className="mt-2 text-sm text-[#ead6cc]">
               Provide your delivery details to order this product.
             </p>
           </div>
@@ -305,11 +305,11 @@ function ProductDetailsContent() {
               ) : (
                 <form onSubmit={handlePlaceOrder}>
 
-                  <h3 className="text-xl font-extrabold text-gray-900">
+                  <h3 className="text-xl font-extrabold text-[#30231e]">
                     Delivery Information
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2 text-sm text-[#8b7b72]">
                     Where should we deliver your product?
                   </p>
 
@@ -322,7 +322,7 @@ function ProductDetailsContent() {
                   <div className="mt-7 grid gap-6 sm:grid-cols-2">
 
                     <div className="sm:col-span-2">
-                      <label className="mb-2 block text-sm font-bold text-gray-700">
+                      <label className="mb-2 block text-sm font-bold text-[#62534b]">
                         Delivery Address
                       </label>
 
@@ -334,12 +334,12 @@ function ProductDetailsContent() {
                         }
                         placeholder="House, Road, Area, City..."
                         rows={4}
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm text-gray-800 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                        className="w-full rounded-xl border border-[#ead6cc] bg-[#faf7f4] px-4 py-4 text-sm text-[#30231e] outline-none transition focus:border-[#a95738] focus:bg-white focus:ring-4 focus:ring-[#ead6cc]"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="mb-2 block text-sm font-bold text-gray-700">
+                      <label className="mb-2 block text-sm font-bold text-[#62534b]">
                         Phone Number
                       </label>
 
@@ -349,7 +349,7 @@ function ProductDetailsContent() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="01XXXXXXXXX"
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm text-gray-800 outline-none transition focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                        className="w-full rounded-xl border border-[#ead6cc] bg-[#faf7f4] px-4 py-4 text-sm text-[#30231e] outline-none transition focus:border-[#a95738] focus:bg-white focus:ring-4 focus:ring-[#ead6cc]"
                       />
                     </div>
 
@@ -358,7 +358,7 @@ function ProductDetailsContent() {
                   <button
                     type="submit"
                     disabled={placingOrder}
-                    className="mt-8 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-4 text-base font-extrabold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-8 w-full rounded-xl bg-gradient-to-r from-[#9c4526] to-[#602b1b] py-4 text-base font-extrabold text-white shadow-lg shadow-[#d9b8a9] transition hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {placingOrder ? "Placing Your Order..." : "Buy Now →"}
                   </button>
@@ -368,9 +368,9 @@ function ProductDetailsContent() {
             </div>
 
             {/* Order Summary */}
-            <div className="h-fit rounded-2xl border border-violet-100 bg-[#f8f7ff] p-6">
+            <div className="h-fit rounded-2xl border border-[#ead6cc] bg-[#f8f1ed] p-6">
 
-              <h3 className="text-lg font-extrabold text-gray-900">
+              <h3 className="text-lg font-extrabold text-[#30231e]">
                 Order Summary
               </h3>
 
@@ -389,45 +389,45 @@ function ProductDetailsContent() {
                 />
 
                 <div className="min-w-0">
-                  <h4 className="truncate text-sm font-bold text-gray-900">
+                  <h4 className="truncate text-sm font-bold text-[#30231e]">
                     {product.title}
                   </h4>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[#8b7b72]">
                     {product.condition}
                   </p>
                 </div>
               </div>
 
-              <div className="my-6 border-t border-dashed border-violet-200" />
+              <div className="my-6 border-t border-dashed border-[#d9b8a9]" />
 
-              <div className="flex justify-between text-sm text-gray-500">
+              <div className="flex justify-between text-sm text-[#8b7b72]">
                 <span>Product Price</span>
-                <span className="font-semibold text-gray-800">
+                <span className="font-semibold text-[#30231e]">
                   ৳ {product.price.toLocaleString("en-BD")}
                 </span>
               </div>
 
-              <div className="mt-4 flex justify-between text-sm text-gray-500">
+              <div className="mt-4 flex justify-between text-sm text-[#8b7b72]">
                 <span>Delivery Charge</span>
                 <span className="font-semibold text-green-600">
                   Not included
                 </span>
               </div>
 
-              <div className="my-6 border-t border-dashed border-violet-200" />
+              <div className="my-6 border-t border-dashed border-[#d9b8a9]" />
 
               <div className="flex items-center justify-between">
-                <span className="font-bold text-gray-900">
+                <span className="font-bold text-[#30231e]">
                   Total Amount
                 </span>
 
-                <span className="text-2xl font-extrabold text-violet-600">
+                <span className="text-2xl font-extrabold text-[#9c4526]">
                   ৳ {product.price.toLocaleString("en-BD")}
                 </span>
               </div>
 
               <div className="mt-6 rounded-xl bg-white p-4">
-                <p className="text-xs leading-6 text-gray-500">
+                <p className="text-xs leading-6 text-[#8b7b72]">
                   🔒 Your order information will be securely submitted to our marketplace.
                 </p>
               </div>
@@ -445,8 +445,8 @@ export default function ProductDetailsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f7f7fc]">
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600" />
+        <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#d9b8a9] border-t-[#9c4526]" />
         </div>
       }
     >

@@ -8,3 +8,4 @@ export const authClient = createAuthClient({
   baseURL: `${API_URL}/api/better-auth`,
   plugins: [jwtClient()],
 });
+

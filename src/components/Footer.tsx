@@ -8,20 +8,20 @@ export default function Footer({ dark }: FooterProps) {
     <footer
       className={`border-t ${
         dark
-          ? "border-white/10 bg-[#0b0c16]"
-          : "border-gray-200 bg-[#e0e0f8]"
+          ? "border-white/10 bg-[#211a17]"
+          : "border-[#ead6cc] bg-[#f3e7df]"
       }`}
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 md:grid-cols-4">
         {/* BRAND */}
         <div>
           <Link href="/" className="text-2xl font-extrabold">
-            Beche<span className="text-violet-600">daw.</span>
+            Beche<span className="text-[#9c4526]">daw.</span>
           </Link>
 
           <p
             className={`mt-4 max-w-xs text-sm leading-7 ${
-              dark ? "text-gray-400" : "text-gray-500"
+              dark ? "text-[#a18f85]" : "text-[#8b7b72]"
             }`}
           >
             A smarter way to buy and sell pre-owned products. Discover
@@ -35,7 +35,7 @@ export default function Footer({ dark }: FooterProps) {
 
           <div
             className={`space-y-3 text-sm ${
-              dark ? "text-gray-400" : "text-gray-500"
+              dark ? "text-[#a18f85]" : "text-[#8b7b72]"
             }`}
           >
             <p><Link href="/">Home</Link></p>
@@ -51,7 +51,7 @@ export default function Footer({ dark }: FooterProps) {
 
           <div
             className={`space-y-3 text-sm ${
-              dark ? "text-gray-400" : "text-gray-500"
+              dark ? "text-[#a18f85]" : "text-[#8b7b72]"
             }`}
           >
             <p>Help Center</p>
@@ -67,24 +67,24 @@ export default function Footer({ dark }: FooterProps) {
 
           <p
             className={`mb-4 text-sm ${
-              dark ? "text-gray-400" : "text-gray-500"
+              dark ? "text-[#a18f85]" : "text-[#8b7b72]"
             }`}
           >
             Get updates about new products and special deals.
           </p>
 
-          <div className="flex overflow-hidden rounded-xl border border-gray-300">
+          <div className="flex overflow-hidden rounded-xl border border-[#d9b8a9] transition focus-within:border-[#9c4526] focus-within:ring-2 focus-within:ring-[#9c4526]/20">
             <input
               type="email"
               placeholder="Your email"
               className={`min-w-0 flex-1 px-3 py-3 text-sm outline-none ${
                 dark
-                  ? "bg-[#202135] text-white"
-                  : "bg-white text-gray-800"
+                  ? "bg-[#302621] text-white"
+                  : "bg-white text-[#30231e]"
               }`}
             />
 
-            <button className="bg-violet-600 px-4 text-sm font-bold text-white">
+            <button className="bg-[#9c4526] px-4 text-sm font-bold text-white transition hover:bg-[#602b1b] active:scale-95">
               Join
             </button>
           </div>
@@ -95,8 +95,8 @@ export default function Footer({ dark }: FooterProps) {
       <div
         className={`border-t px-5 py-6 text-center text-xs ${
           dark
-            ? "border-white/10 text-gray-500"
-            : "border-gray-100 text-gray-500"
+            ? "border-white/10 text-[#8b7b72]"
+            : "border-[#ead6cc] text-[#8b7b72]"
         }`}
       >
         © 2026 Bechedaw. All rights reserved.
@@ -104,3 +104,5 @@ export default function Footer({ dark }: FooterProps) {
     </footer>
   );
 }
+
+

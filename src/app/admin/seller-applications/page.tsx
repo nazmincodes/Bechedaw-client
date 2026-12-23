@@ -129,21 +129,21 @@ export default function AdminSellerApplicationsPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10 dark:bg-gray-950">
+    <main className="min-h-screen bg-[#faf7f4] px-4 py-10 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl font-bold text-[#30231e] dark:text-white">
               Seller Applications
             </h1>
-            <p className="mt-2 text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-[#8b7b72] dark:text-[#a18f85]">
               Review and manage seller registration requests.
             </p>
           </div>
 
           <button
             onClick={fetchApplications}
-            className="rounded-xl bg-violet-600 px-5 py-3 font-semibold text-white hover:bg-violet-700"
+            className="rounded-xl bg-[#9c4526] px-5 py-3 font-semibold text-white hover:bg-[#602b1b]"
           >
             Refresh Applications
           </button>
@@ -158,12 +158,12 @@ export default function AdminSellerApplicationsPage() {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+              className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
             >
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
                 {item.label}
               </p>
-              <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
+              <h2 className="mt-2 text-3xl font-bold text-[#30231e] dark:text-white">
                 {item.value}
               </h2>
             </div>
@@ -177,8 +177,8 @@ export default function AdminSellerApplicationsPage() {
               onClick={() => setFilter(status)}
               className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
                 filter === status
-                  ? "bg-violet-600 text-white"
-                  : "bg-white text-gray-600 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+                  ? "bg-[#9c4526] text-white"
+                  : "bg-white text-[#62534b] hover:bg-[#f3e7df] dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
               }`}
             >
               {status === "ALL" ? "All" : status}
@@ -187,7 +187,7 @@ export default function AdminSellerApplicationsPage() {
         </div>
 
         {loading ? (
-          <div className="rounded-2xl bg-white p-10 text-center text-gray-500 dark:bg-gray-900">
+          <div className="rounded-2xl bg-white p-10 text-center text-[#8b7b72] dark:bg-gray-900">
             Loading applications...
           </div>
         ) : error ? (
@@ -195,7 +195,7 @@ export default function AdminSellerApplicationsPage() {
             {error}
           </div>
         ) : filteredApplications.length === 0 ? (
-          <div className="rounded-2xl bg-white p-10 text-center text-gray-500 dark:bg-gray-900">
+          <div className="rounded-2xl bg-white p-10 text-center text-[#8b7b72] dark:bg-gray-900">
             No applications found.
           </div>
         ) : (
@@ -203,17 +203,17 @@ export default function AdminSellerApplicationsPage() {
             {filteredApplications.map((application) => (
               <div
                 key={application._id}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+                className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    <h3 className="text-xl font-bold text-[#30231e] dark:text-white">
                       {application.businessName}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-1 text-sm text-[#8b7b72] dark:text-[#a18f85]">
                       Applicant: {application.user?.name || "Unknown"}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
                       {application.user?.email || "No email"}
                     </p>
                   </div>
@@ -233,29 +233,29 @@ export default function AdminSellerApplicationsPage() {
 
                 <div className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
                   <div>
-                    <p className="font-semibold text-gray-500 dark:text-gray-400">
+                    <p className="font-semibold text-[#8b7b72] dark:text-[#a18f85]">
                       Phone
                     </p>
-                    <p className="mt-1 text-gray-900 dark:text-white">
+                    <p className="mt-1 text-[#30231e] dark:text-white">
                       {application.phone}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-semibold text-gray-500 dark:text-gray-400">
+                    <p className="font-semibold text-[#8b7b72] dark:text-[#a18f85]">
                       Address
                     </p>
-                    <p className="mt-1 text-gray-900 dark:text-white">
+                    <p className="mt-1 text-[#30231e] dark:text-white">
                       {application.address}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4">
-                  <p className="font-semibold text-gray-500 dark:text-gray-400">
+                  <p className="font-semibold text-[#8b7b72] dark:text-[#a18f85]">
                     Business Description
                   </p>
-                  <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                  <p className="mt-1 text-sm text-[#62534b] dark:text-gray-300">
                     {application.description}
                   </p>
                 </div>
@@ -266,8 +266,8 @@ export default function AdminSellerApplicationsPage() {
                   </p>
                 )}
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
-                  <p className="text-xs text-gray-400">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ead6cc] pt-4 dark:border-gray-800">
+                  <p className="text-xs text-[#a18f85]">
                     Applied: {new Date(application.createdAt).toLocaleDateString()}
                   </p>
 
@@ -303,4 +303,6 @@ export default function AdminSellerApplicationsPage() {
     </main>
   );
 }
+
+
 

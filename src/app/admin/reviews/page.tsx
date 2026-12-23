@@ -101,38 +101,38 @@ export default function AdminReviewsPage() {
       : "0.0";
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10 dark:bg-gray-950">
+    <main className="min-h-screen bg-[#faf7f4] px-4 py-10 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl font-bold text-[#30231e] dark:text-white">
               Review Management
             </h1>
-            <p className="mt-2 text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-[#8b7b72] dark:text-[#a18f85]">
               Monitor and manage buyer reviews.
             </p>
           </div>
 
           <button
             onClick={fetchReviews}
-            className="rounded-xl bg-violet-600 px-5 py-3 font-semibold text-white transition hover:bg-violet-700"
+            className="rounded-xl bg-[#9c4526] px-5 py-3 font-semibold text-white transition hover:bg-[#602b1b]"
           >
             Refresh Reviews
           </button>
         </div>
 
         <div className="mb-8 grid gap-5 sm:grid-cols-2">
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Total Reviews
             </p>
-            <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
+            <h2 className="mt-2 text-3xl font-bold text-[#30231e] dark:text-white">
               {reviews.length}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <p className="text-sm text-[#8b7b72] dark:text-[#a18f85]">
               Average Rating
             </p>
             <h2 className="mt-2 text-3xl font-bold text-amber-500">
@@ -142,7 +142,7 @@ export default function AdminReviewsPage() {
         </div>
 
         {loading ? (
-          <div className="rounded-2xl bg-white p-10 text-center text-gray-500 dark:bg-gray-900">
+          <div className="rounded-2xl bg-white p-10 text-center text-[#8b7b72] dark:bg-gray-900">
             Loading reviews...
           </div>
         ) : error ? (
@@ -150,14 +150,14 @@ export default function AdminReviewsPage() {
             {error}
           </div>
         ) : reviews.length === 0 ? (
-          <div className="rounded-2xl bg-white p-10 text-center text-gray-500 dark:bg-gray-900">
+          <div className="rounded-2xl bg-white p-10 text-center text-[#8b7b72] dark:bg-gray-900">
             No reviews found.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="overflow-hidden rounded-2xl border border-[#ead6cc] bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                <thead className="bg-[#f3e7df] text-[#62534b] dark:bg-gray-800 dark:text-gray-300">
                   <tr>
                     <th className="px-5 py-4">Buyer</th>
                     <th className="px-5 py-4">Product</th>
@@ -172,18 +172,18 @@ export default function AdminReviewsPage() {
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
                   {reviews.map((review) => (
                     <tr key={review._id}>
-                      <td className="px-5 py-4 text-gray-700 dark:text-gray-300">
+                      <td className="px-5 py-4 text-[#62534b] dark:text-gray-300">
                         <div>{review.buyer?.name || "Unknown"}</div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-xs text-[#a18f85]">
                           {review.buyer?.email || ""}
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 font-medium text-gray-900 dark:text-white">
+                      <td className="px-5 py-4 font-medium text-[#30231e] dark:text-white">
                         {review.listing?.title || "Deleted Product"}
                       </td>
 
-                      <td className="px-5 py-4 text-gray-700 dark:text-gray-300">
+                      <td className="px-5 py-4 text-[#62534b] dark:text-gray-300">
                         {review.seller?.name || "Unknown"}
                       </td>
 
@@ -191,11 +191,11 @@ export default function AdminReviewsPage() {
                         ★ {review.rating}/5
                       </td>
 
-                      <td className="max-w-xs px-5 py-4 text-gray-600 dark:text-gray-400">
+                      <td className="max-w-xs px-5 py-4 text-[#62534b] dark:text-[#a18f85]">
                         {review.comment}
                       </td>
 
-                      <td className="whitespace-nowrap px-5 py-4 text-gray-500">
+                      <td className="whitespace-nowrap px-5 py-4 text-[#8b7b72]">
                         {new Date(review.createdAt).toLocaleDateString()}
                       </td>
 
@@ -219,3 +219,5 @@ export default function AdminReviewsPage() {
     </main>
   );
 }
+
+

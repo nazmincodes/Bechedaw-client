@@ -116,8 +116,8 @@ export default function SellerDashboard() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="text-lg font-semibold text-violet-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf7f4]">
+        <p className="text-lg font-semibold text-white">
           Loading Dashboard...
         </p>
       </div>
@@ -125,28 +125,28 @@ export default function SellerDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
+    <div className="min-h-screen bg-[#faf7f4] px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="mb-2 text-sm font-semibold text-violet-600">
+            <p className="mb-2 text-sm font-semibold text-white">
               SELLER PANEL
             </p>
 
-            <h1 className="text-3xl font-extrabold text-gray-900">
+            <h1 className="text-3xl font-extrabold text-[#30231e]">
               Seller Dashboard
             </h1>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-[#8b7b72]">
               Manage your orders and track your sales.
             </p>
           </div>
 
           <Link
             href="/"
-            className="rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:border-violet-500 hover:text-violet-600"
+            className="rounded-xl border border-[#ead6cc] bg-white px-5 py-3 font-semibold text-[#62534b] transition hover:border-[#9c4526] hover:text-white"
           >
             Back to Home
           </Link>
@@ -162,17 +162,17 @@ export default function SellerDashboard() {
         {/* Statistics */}
         <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Total Orders
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-gray-900">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#30231e]">
               {orders.length}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Pending Orders
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-amber-500">
@@ -180,17 +180,17 @@ export default function SellerDashboard() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Confirmed Orders
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-blue-600">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#9c4526]">
               {confirmedOrders}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-gray-500">
+          <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-[#8b7b72]">
               Delivered Orders
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-green-600">
@@ -205,29 +205,29 @@ export default function SellerDashboard() {
           {/* My Listings */}
           <Link
             href="/seller/dashboard/listings"
-            className="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg"
+            className="group rounded-2xl border border-[#ead6cc] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#9c4526] hover:shadow-lg"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-bold text-violet-600">
+                <p className="text-sm font-bold text-white">
                   PRODUCT MANAGEMENT
                 </p>
 
-                <h2 className="mt-3 text-2xl font-extrabold text-gray-900">
+                <h2 className="mt-3 text-2xl font-extrabold text-[#30231e]">
                   My Listings
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   View, edit and manage all your products.
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-3xl transition group-hover:bg-violet-600">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#9c4526] text-3xl transition group-hover:bg-[#602b1b]">
                 📦
               </div>
             </div>
 
-            <p className="mt-6 font-bold text-violet-600">
+            <p className="mt-6 font-bold text-white">
               Manage Listings →
             </p>
           </Link>
@@ -235,7 +235,7 @@ export default function SellerDashboard() {
           {/* Add New Product */}
           <Link
             href="/seller/dashboard/listings/create"
-            className="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-lg"
+            className="group rounded-2xl border border-[#ead6cc] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-lg"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -243,11 +243,11 @@ export default function SellerDashboard() {
                   START SELLING
                 </p>
 
-                <h2 className="mt-3 text-2xl font-extrabold text-gray-900">
+                <h2 className="mt-3 text-2xl font-extrabold text-[#30231e]">
                   Add New Product
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#8b7b72]">
                   Create a new product listing for buyers.
                 </p>
               </div>
@@ -264,24 +264,24 @@ export default function SellerDashboard() {
 
         </div>
         {/* Orders */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm sm:p-8">
 
           <div className="mb-7">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-[#30231e]">
               Customer Orders
             </h2>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#8b7b72]">
               View and manage orders placed for your products.
             </p>
           </div>
 
           {orders.length === 0 ? (
-            <div className="rounded-xl bg-gray-50 py-16 text-center">
-              <p className="text-lg font-bold text-gray-700">
+            <div className="rounded-xl bg-[#faf7f4] py-16 text-center">
+              <p className="text-lg font-bold text-[#62534b]">
                 No Orders Yet
               </p>
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#8b7b72]">
                 Customer orders will appear here.
               </p>
             </div>
@@ -291,7 +291,7 @@ export default function SellerDashboard() {
               {orders.map((order) => (
                 <div
                   key={order._id}
-                  className="rounded-2xl border border-gray-100 p-5 transition hover:border-violet-200"
+                  className="rounded-2xl border border-[#ead6cc] p-5 transition hover:border-[#9c4526]"
                 >
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
 
@@ -304,21 +304,21 @@ export default function SellerDashboard() {
                           className="h-20 w-20 rounded-xl object-cover"
                         />
                       ) : (
-                        <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-violet-50 text-3xl">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-[#9c4526] text-3xl">
                           📦
                         </div>
                       )}
 
                       <div>
-                        <h3 className="font-bold text-gray-900">
+                        <h3 className="font-bold text-[#30231e]">
                           {order.listing?.title || "Product"}
                         </h3>
 
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-[#8b7b72]">
                           Order ID: {order._id.slice(-8)}
                         </p>
 
-                        <p className="mt-1 font-bold text-violet-600">
+                        <p className="mt-1 font-bold text-white">
                           ৳{order.totalAmount?.toLocaleString()}
                         </p>
                       </div>
@@ -326,18 +326,18 @@ export default function SellerDashboard() {
 
                     {/* Status */}
                     <div>
-                      <p className="mb-2 text-xs font-semibold uppercase text-gray-400">
+                      <p className="mb-2 text-xs font-semibold uppercase text-[#a18f85]">
                         Order Status
                       </p>
 
-                      <span className="rounded-full bg-violet-50 px-4 py-2 text-sm font-bold text-violet-700">
+                      <span className="rounded-full bg-[#9c4526] px-4 py-2 text-sm font-bold text-white">
                         {order.orderStatus}
                       </span>
                     </div>
 
                     {/* Action */}
                     <div>
-                      <p className="mb-2 text-xs font-semibold text-gray-400">
+                      <p className="mb-2 text-xs font-semibold text-[#a18f85]">
                         Update Status
                       </p>
 
@@ -346,7 +346,7 @@ export default function SellerDashboard() {
                         onChange={(e) =>
                           updateOrderStatus(order._id, e.target.value)
                         }
-                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-700 outline-none focus:border-violet-500"
+                        className="w-full rounded-xl border border-[#ead6cc] bg-white px-4 py-3 text-sm font-medium text-[#62534b] outline-none focus:border-[#9c4526]"
                       >
                         <option value="PENDING">Pending</option>
                         <option value="CONFIRMED">Confirmed</option>
@@ -359,28 +359,28 @@ export default function SellerDashboard() {
                   </div>
 
                   {/* Customer Information */}
-                  <div className="mt-5 grid gap-3 border-t border-gray-100 pt-5 text-sm sm:grid-cols-2">
+                  <div className="mt-5 grid gap-3 border-t border-[#ead6cc] pt-5 text-sm sm:grid-cols-2">
 
                     <div>
-                      <p className="font-semibold text-gray-700">
+                      <p className="font-semibold text-[#62534b]">
                         Customer
                       </p>
-                      <p className="mt-1 text-gray-500">
+                      <p className="mt-1 text-[#8b7b72]">
                         {order.buyer?.name || "N/A"}
                       </p>
-                      <p className="text-gray-500">
+                      <p className="text-[#8b7b72]">
                         {order.buyer?.email || ""}
                       </p>
                     </div>
 
                     <div>
-                      <p className="font-semibold text-gray-700">
+                      <p className="font-semibold text-[#62534b]">
                         Delivery Information
                       </p>
-                      <p className="mt-1 text-gray-500">
+                      <p className="mt-1 text-[#8b7b72]">
                         {order.deliveryAddress || "N/A"}
                       </p>
-                      <p className="text-gray-500">
+                      <p className="text-[#8b7b72]">
                         {order.phone || "N/A"}
                       </p>
                     </div>
@@ -398,3 +398,5 @@ export default function SellerDashboard() {
     </div>
   );
 }
+
+
