@@ -7,7 +7,10 @@ Bechedaw is a community-based online marketplace where users can buy and sell pr
 ### Buyer Features
 - User registration and login.
 - Browse approved product listings.
-- Search and explore products.
+- Search products by title and description.
+- Filter by category, condition, price, and location.
+- Sort products by newest, price, and popularity.
+- Paginated product listing.
 - View detailed product information.
 - Place orders.
 - Track order history and status.
@@ -176,6 +179,10 @@ Role-based access control ensures that users can access only the features permit
 | `/admin/users` | User Management |
 | `/admin/listings` | Listing Management |
 | `/admin/analytics` | Platform Analytics |
+| `/admin/categories` | Category Management |
+| `/admin/seller-applications` | Seller Application Management |
+| `/admin/orders` | Order Management |
+| `/admin/reviews` | Review Management |
 | `/admin/transactions` | Transaction Management |
 
 ## Important Notes
@@ -183,11 +190,11 @@ Role-based access control ensures that users can access only the features permit
 - New product listings require admin approval before appearing publicly.
 - Seller accounts require admin approval.
 - Suspended or blocked accounts cannot access protected features.
-- Payment records are currently managed through the backend payment system. Live Stripe or SSLCommerz payment processing is not yet integrated.
+- SSLCommerz Sandbox payment integration is available and has been tested. Live payment processing has not yet been verified.
 
 ## Future Improvements
 
-- Integrate a complete online payment gateway.
+- Configure live SSLCommerz payment processing.
 - Improve advanced search and filtering.
 - Add more marketplace analytics.
 - Deploy the complete application.
@@ -195,3 +202,11 @@ Role-based access control ensures that users can access only the features permit
 ## License
 
 This project was developed as a marketplace application assignment.
+
+### Additional Admin Features
+- Manage product categories.
+- Manage buyer and seller orders.
+- Manage product reviews.
+- Manage seller applications.
+
+
