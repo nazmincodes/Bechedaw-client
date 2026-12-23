@@ -303,7 +303,7 @@ export default function DashboardPage() {
             </h2>
 
             {/* ADMIN MANAGEMENT CARDS */}
-            <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
 
               {/* User Management */}
               <Link
@@ -390,6 +390,28 @@ export default function DashboardPage() {
 
                 <p className="mt-5 font-bold text-orange-600">
                   View Analytics →
+                </p>
+              </Link>
+
+              {/* Order Management */}
+              <Link
+                href="/admin/orders"
+                className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-3xl transition group-hover:bg-green-600">
+                  📋
+                </div>
+
+                <h3 className="mt-5 text-xl font-extrabold text-gray-900">
+                  Order Management
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  View and manage all marketplace orders and their statuses.
+                </p>
+
+                <p className="mt-5 font-bold text-green-600">
+                  Manage Orders →
                 </p>
               </Link>
 
@@ -641,3 +663,4 @@ export default function DashboardPage() {
     </main>
   );
 }
+
