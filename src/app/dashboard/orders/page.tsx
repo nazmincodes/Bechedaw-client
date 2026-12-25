@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 type Listing = {
   _id: string;
   title: string;
@@ -20,16 +23,29 @@ type Order = {
   createdAt: string;
 };
 
+type Review = {
+  _id: string;
+  order: string;
+};
+
 export default function MyOrdersPage() {
   const router = useRouter();
 
   const [orders, setOrders] = useState<Order[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [payingId, setPayingId] = useState("");
 
+  const [activeReviewId, setActiveReviewId] = useState("");
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Load orders and existing reviews
   useEffect(() => {
-    const fetchOrders = async () => {
+    const fetchData = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -38,29 +54,47 @@ export default function MyOrdersPage() {
       }
 
       try {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/orders/my-orders`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const headers = {
+          Authorization: `Bearer ${token}`,
+        };
 
-        const result = await response.json();
+        const [ordersResponse, reviewsResponse] =
+          await Promise.all([
+            fetch(`${API_URL}/api/orders/my-orders`, {
+              headers,
+            }),
+            fetch(`${API_URL}/api/reviews/my-reviews`, {
+              headers,
+            }),
+          ]);
 
-        if (response.status === 401) {
+        if (
+          ordersResponse.status === 401 ||
+          reviewsResponse.status === 401
+        ) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           router.push("/login");
           return;
         }
 
-        if (!response.ok) {
-          throw new Error(result.message || "Failed to load orders.");
+        const ordersResult = await ordersResponse.json();
+        const reviewsResult = await reviewsResponse.json();
+
+        if (!ordersResponse.ok) {
+          throw new Error(
+            ordersResult.message || "Failed to load orders."
+          );
         }
 
-        setOrders(result.data || []);
+        if (!reviewsResponse.ok) {
+          throw new Error(
+            reviewsResult.message || "Failed to load reviews."
+          );
+        }
+
+        setOrders(ordersResult.data || []);
+        setReviews(reviewsResult.data || []);
       } catch (error) {
         setError(
           error instanceof Error
@@ -72,10 +106,17 @@ export default function MyOrdersPage() {
       }
     };
 
-    fetchOrders();
+    fetchData();
   }, [router]);
 
-  // Start SSLCommerz Payment
+  // Check whether an order is already reviewed
+  const isReviewed = (orderId: string) => {
+    return reviews.some(
+      (review) => review.order === orderId
+    );
+  };
+
+  // Start SSLCommerz payment
   const handlePayment = async (orderId: string) => {
     const token = localStorage.getItem("token");
 
@@ -86,10 +127,11 @@ export default function MyOrdersPage() {
 
     setPayingId(orderId);
     setError("");
+    setSuccess("");
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/payments/sslcommerz/initiate`,
+        `${API_URL}/api/payments/sslcommerz/initiate`,
         {
           method: "POST",
           headers: {
@@ -116,7 +158,6 @@ export default function MyOrdersPage() {
         throw new Error("Payment Gateway URL not found.");
       }
 
-      // Redirect to SSLCommerz
       window.location.assign(gatewayUrl);
     } catch (error) {
       setError(
@@ -126,6 +167,92 @@ export default function MyOrdersPage() {
       );
 
       setPayingId("");
+    }
+  };
+
+  // Open review form
+  const openReview = (orderId: string) => {
+    setActiveReviewId(orderId);
+    setRating(5);
+    setComment("");
+    setError("");
+    setSuccess("");
+  };
+
+  // Close review form
+  const closeReview = () => {
+    setActiveReviewId("");
+    setRating(5);
+    setComment("");
+  };
+
+  // Submit review
+  const handleReviewSubmit = async (orderId: string) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+
+    if (rating < 1 || rating > 5) {
+      setError("Please select a rating.");
+      return;
+    }
+
+    if (!comment.trim()) {
+      setError("Please write a review comment.");
+      return;
+    }
+
+    setSubmitting(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/reviews`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            orderId,
+            rating,
+            comment: comment.trim(),
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Failed to submit review."
+        );
+      }
+
+      setReviews((previous) => [
+        ...previous,
+        {
+          _id: result.data._id,
+          order: orderId,
+        },
+      ]);
+
+      closeReview();
+
+      setSuccess("Review submitted successfully! ⭐");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Failed to submit review."
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -159,7 +286,6 @@ export default function MyOrdersPage() {
   return (
     <main className="min-h-screen bg-[#faf7f4] px-5 py-10">
       <div className="mx-auto max-w-7xl">
-
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -180,14 +306,27 @@ export default function MyOrdersPage() {
           </Link>
         </div>
 
-        {/* Error */}
+        {/* Error message */}
         {error && (
-          <div className="mb-6 rounded-xl bg-red-100 p-4 text-sm text-red-700">
+          <div
+            role="alert"
+            className="mb-6 rounded-xl bg-red-100 p-4 text-sm text-red-700"
+          >
             {error}
           </div>
         )}
 
-        {/* Order Count */}
+        {/* Success message */}
+        {success && (
+          <div
+            role="status"
+            className="mb-6 rounded-xl bg-green-100 p-4 text-sm font-semibold text-green-700"
+          >
+            {success}
+          </div>
+        )}
+
+        {/* Order count */}
         <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#9c4526] to-[#482014] p-6 text-white shadow-lg">
           <p className="text-sm text-white/80">
             Total Orders
@@ -198,7 +337,6 @@ export default function MyOrdersPage() {
           </h2>
         </div>
 
-        {/* Empty State */}
         {orders.length === 0 ? (
           <div className="rounded-3xl border border-[#ead6cc] bg-white px-6 py-16 text-center shadow-sm">
             <div className="mb-5 text-6xl">🛍️</div>
@@ -208,8 +346,8 @@ export default function MyOrdersPage() {
             </h2>
 
             <p className="mb-7 text-[#8b7b72]">
-              You haven&apos;t purchased anything yet. Explore our marketplace
-              and find something you love.
+              You haven&apos;t purchased anything yet.
+              Explore our marketplace and find something you love.
             </p>
 
             <Link
@@ -220,15 +358,13 @@ export default function MyOrdersPage() {
             </Link>
           </div>
         ) : (
-
-          /* Orders List */
           <div className="space-y-5">
             {orders.map((order) => (
               <div
                 key={order._id}
                 className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm transition hover:shadow-md"
               >
-                {/* Order Header */}
+                {/* Order header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ead6cc] pb-4">
                   <div>
                     <p className="text-xs text-[#a18f85]">
@@ -245,7 +381,7 @@ export default function MyOrdersPage() {
                   </p>
                 </div>
 
-                {/* Product Information */}
+                {/* Product information */}
                 <div className="flex flex-wrap items-center gap-5 py-5">
                   {order.listing?.images?.[0] ? (
                     <img
@@ -254,14 +390,15 @@ export default function MyOrdersPage() {
                       className="h-24 w-24 rounded-xl object-cover"
                     />
                   ) : (
-                    <div className="flex h-24 w-24 items-center justify-center rounded-xl bg-[#9c4526] text-3xl">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-xl bg-[#f3e7df] text-3xl">
                       📦
                     </div>
                   )}
 
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-[#30231e]">
-                      {order.listing?.title || "Product unavailable"}
+                      {order.listing?.title ||
+                        "Product unavailable"}
                     </h3>
 
                     <p className="mt-2 text-sm text-[#8b7b72]">
@@ -274,8 +411,8 @@ export default function MyOrdersPage() {
                   </div>
                 </div>
 
-                {/* Status Information */}
-                <div className="flex flex-wrap gap-3 border-t border-[#ead6cc] pt-4">
+                {/* Order and payment status */}
+                <div className="flex flex-wrap gap-5 border-t border-[#ead6cc] pt-4">
                   <div>
                     <p className="mb-2 text-xs text-[#a18f85]">
                       Order Status
@@ -305,12 +442,14 @@ export default function MyOrdersPage() {
                   </div>
                 </div>
 
-                {/* Pay Now Button */}
+                {/* Payment button */}
                 {order.paymentStatus !== "PAID" &&
                   order.orderStatus !== "CANCELLED" && (
                     <div className="mt-5 border-t border-[#ead6cc] pt-5">
                       <button
-                        onClick={() => handlePayment(order._id)}
+                        onClick={() =>
+                          handlePayment(order._id)
+                        }
                         disabled={payingId === order._id}
                         className="rounded-xl bg-gradient-to-r from-[#9c4526] to-[#78351e] px-7 py-3 font-bold text-white shadow-md transition hover:from-[#9c4526] hover:to-[#602b1b] disabled:cursor-not-allowed disabled:opacity-60"
                       >
@@ -320,14 +459,133 @@ export default function MyOrdersPage() {
                       </button>
                     </div>
                   )}
+
+                {/* Review section */}
+                {order.orderStatus === "DELIVERED" && (
+                  <div className="mt-5 border-t border-[#ead6cc] pt-5">
+                    {isReviewed(order._id) ? (
+                      <div className="flex flex-wrap items-center gap-4">
+                        <span className="rounded-xl bg-green-100 px-5 py-3 text-sm font-bold text-green-700">
+                          ✓ Reviewed
+                        </span>
+
+                        <Link
+                          href="/dashboard/reviews"
+                          className="text-sm font-semibold text-[#9c4526] hover:underline"
+                        >
+                          View My Reviews →
+                        </Link>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() =>
+                          activeReviewId === order._id
+                            ? closeReview()
+                            : openReview(order._id)
+                        }
+                        className="rounded-xl bg-gradient-to-r from-[#9c4526] to-[#78351e] px-6 py-3 font-bold text-white shadow-md transition hover:from-[#9c4526] hover:to-[#602b1b]"
+                      >
+                        ⭐ Write Review
+                      </button>
+                    )}
+
+                    {/* Review form */}
+                    {activeReviewId === order._id &&
+                      !isReviewed(order._id) && (
+                        <div className="mt-5 rounded-2xl border border-[#ead6cc] bg-[#faf7f4] p-5 sm:p-7">
+                          <h3 className="text-xl font-extrabold text-[#30231e]">
+                            How was your product?
+                          </h3>
+
+                          <p className="mt-2 text-sm text-[#8b7b72]">
+                            Share your experience with other buyers.
+                          </p>
+
+                          {/* Star rating */}
+                          <div className="mt-6">
+                            <p className="mb-2 text-sm font-bold text-[#30231e]">
+                              Your Rating
+                            </p>
+
+                            <div className="flex items-center gap-1">
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                <button
+                                  key={star}
+                                  type="button"
+                                  aria-label={`${star} star`}
+                                  aria-pressed={rating === star}
+                                  onClick={() => setRating(star)}
+                                  className={`text-4xl transition hover:scale-110 ${
+                                    star <= rating
+                                      ? "text-yellow-500"
+                                      : "text-gray-300"
+                                  }`}
+                                >
+                                  ★
+                                </button>
+                              ))}
+
+                              <span className="ml-3 text-sm font-bold text-[#62534b]">
+                                {rating}/5
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Comment */}
+                          <div className="mt-6">
+                            <label
+                              htmlFor={`review-${order._id}`}
+                              className="mb-2 block text-sm font-bold text-[#30231e]"
+                            >
+                              Your Review
+                            </label>
+
+                            <textarea
+                              id={`review-${order._id}`}
+                              value={comment}
+                              onChange={(event) =>
+                                setComment(event.target.value)
+                              }
+                              placeholder="Tell us about the product quality, delivery and your experience..."
+                              rows={4}
+                              maxLength={1000}
+                              className="w-full rounded-xl border border-[#ead6cc] bg-white p-4 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]/20"
+                            />
+                          </div>
+
+                          {/* Submit and cancel */}
+                          <div className="mt-5 flex flex-wrap gap-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleReviewSubmit(order._id)
+                              }
+                              disabled={submitting}
+                              className="rounded-xl bg-[#9c4526] px-6 py-3 font-bold text-white transition hover:bg-[#602b1b] disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                              {submitting
+                                ? "Submitting..."
+                                : "Submit Review"}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={closeReview}
+                              disabled={submitting}
+                              className="rounded-xl border border-[#ead6cc] bg-white px-6 py-3 font-semibold text-[#62534b] transition hover:bg-[#f3e7df]"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                  </div>
+                )}
               </div>
             ))}
           </div>
         )}
-
       </div>
     </main>
   );
 }
-
-
