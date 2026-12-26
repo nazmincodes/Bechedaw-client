@@ -109,6 +109,7 @@ export default function Home() {
     condition,
     minPrice,
     maxPrice,
+    location,
     sort,
     currentPage,
   ]);
@@ -135,6 +136,7 @@ export default function Home() {
     setCondition("");
     setMinPrice("");
     setMaxPrice("");
+    setLocation("");
     setSort("");
     setCurrentPage(1);
   };
@@ -439,6 +441,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
