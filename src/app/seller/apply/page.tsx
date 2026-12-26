@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -11,6 +11,17 @@ export default function SellerApplyPage() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [description, setDescription] = useState("");
+  const [document, setDocument] = useState<File | null>(null);
+  const [applicationStatus, setApplicationStatus] = useState<string>("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/seller-applications/my-application`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((response) => response.json())
+      .then((result) => { if (result.success && result.data) setApplicationStatus(result.data.status); })
+      .catch(() => undefined);
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -32,21 +43,16 @@ export default function SellerApplyPage() {
     try {
       setLoading(true);
 
+      if (!document) throw new Error("Please upload your NID or document image.");
+      const formData = new FormData();
+      formData.append("businessName", businessName);
+      formData.append("phone", phone);
+      formData.append("address", address);
+      formData.append("description", description);
+      formData.append("document", document);
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/seller-applications`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            businessName,
-            phone,
-            address,
-            description,
-          }),
-        }
+        { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: formData }
       );
 
       const result = await response.json();
@@ -57,9 +63,9 @@ export default function SellerApplyPage() {
         );
       }
 
-      setSuccess(
-        "Your seller application has been submitted successfully!"
-      );
+      setSuccess("Your seller application has been submitted successfully!");
+      setApplicationStatus("PENDING");
+      setDocument(null);
 
       setBusinessName("");
       setPhone("");
@@ -127,6 +133,8 @@ export default function SellerApplyPage() {
             </div>
           )}
 
+          {applicationStatus && <div className="mb-5 rounded-xl border border-[#ead6cc] bg-[#fcf8f5] p-4 text-sm text-[#62534b]">Application status: <strong>{applicationStatus}</strong>{applicationStatus === "REJECTED" ? " — You may submit an updated application." : ""}</div>}
+
           <form onSubmit={handleSubmit} className="space-y-6">
 
             {/* Business Name */}
@@ -191,6 +199,12 @@ export default function SellerApplyPage() {
                 required
                 className="w-full resize-none rounded-xl border border-[#ead6cc] px-4 py-3 text-[#30231e] outline-none transition focus:border-[#9c4526] focus:ring-2 focus:ring-[#9c4526]"
               />
+            </div>
+
+            {/* NID / Document Upload */}
+            <div>
+              <label className="mb-2 block text-sm font-bold text-[#62534b]">NID / Identity Document (JPG, PNG, WEBP — max 5MB)</label>
+              <input type="file" accept="image/jpeg,image/png,image/webp" required onChange={(e) => setDocument(e.target.files?.[0] || null)} className="w-full rounded-xl border border-[#ead6cc] px-4 py-3 text-sm text-[#30231e]" />
             </div>
 
             {/* Submit */}

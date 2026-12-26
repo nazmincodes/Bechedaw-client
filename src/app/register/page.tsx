@@ -11,6 +11,7 @@ export default function RegisterPage() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
+    const [accountType, setAccountType] = useState<"USER" | "SELLER">("USER");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -18,6 +19,11 @@ export default function RegisterPage() {
 
     const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+            setError("Password must be at least 6 characters and include uppercase and lowercase letters.");
+            return;
+        }
 
         try {
             setLoading(true);
@@ -64,7 +70,7 @@ export default function RegisterPage() {
             localStorage.setItem("user", JSON.stringify(profileResult.data));
 
             window.dispatchEvent(new Event("auth-change"));
-            router.push("/");
+            router.push(accountType === "SELLER" ? "/seller/apply" : "/");
         } catch (err) {
             setError(
                 err instanceof Error
@@ -206,6 +212,16 @@ export default function RegisterPage() {
                             />
                         </div>
 
+                        {/* Account Type */}
+                        <div>
+                            <label className="mb-2 block text-sm font-bold text-[#49372e]">Account Type</label>
+                            <div className="grid grid-cols-2 gap-3">
+                                <button type="button" onClick={() => setAccountType("USER")} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${accountType === "USER" ? "border-[#9c4526] bg-[#f8ece5] text-[#9c4526]" : "border-[#ead6cc] text-[#62534b]"}`}>Buyer</button>
+                                <button type="button" onClick={() => setAccountType("SELLER")} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${accountType === "SELLER" ? "border-[#9c4526] bg-[#f8ece5] text-[#9c4526]" : "border-[#ead6cc] text-[#62534b]"}`}>Seller</button>
+                            </div>
+                            {accountType === "SELLER" && <p className="mt-2 text-xs text-[#8b7b72]">Seller access starts after admin approval.</p>}
+                        </div>
+
                         {/* Password */}
                         <div>
                             <label className="mb-2 block text-sm font-bold text-[#49372e]">
@@ -233,7 +249,7 @@ export default function RegisterPage() {
                             </div>
 
                             <p className="mt-2 text-xs text-[#a18f85]">
-                                Password must contain at least 6 characters.
+                                At least 6 characters, including uppercase and lowercase letters.
                             </p>
                         </div>
 

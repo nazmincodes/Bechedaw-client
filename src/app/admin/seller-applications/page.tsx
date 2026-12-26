@@ -10,6 +10,8 @@ type Application = {
   description: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
   rejectionReason?: string;
+  nidOrDocument?: string;
+  reviewedAt?: string;
   createdAt: string;
   user?: {
     name?: string;
@@ -259,6 +261,13 @@ export default function AdminSellerApplicationsPage() {
                     {application.description}
                   </p>
                 </div>
+
+                {application.nidOrDocument && (
+                  <div className="mt-4">
+                    <a href={application.nidOrDocument} target="_blank" rel="noreferrer" className="font-semibold text-[#9c4526] underline">View NID / Identity Document</a>
+                  </div>
+                )}
+                {application.reviewedAt && <p className="mt-3 text-xs text-[#8b7b72]">Reviewed: {new Date(application.reviewedAt).toLocaleString()}</p>}
 
                 {application.rejectionReason && (
                   <p className="mt-3 text-sm text-red-600">
