@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 type NavbarProps = {
   dark: boolean;
@@ -49,15 +50,21 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
     };
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+  const handleLogout = async () => {
+    try {
+      await authClient.signOut();
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
 
-    window.dispatchEvent(new Event("auth-change"));
+      window.dispatchEvent(new Event("auth-change"));
 
-    setUser(null);
-    setMobileOpen(false);
-    router.push("/");
+      setUser(null);
+      setMobileOpen(false);
+      router.push("/");
+    }
   };
 
   const closeMenu = () => setMobileOpen(false);
@@ -295,3 +302,4 @@ export default function Navbar({ dark, setDark }: NavbarProps) {
     </nav>
   );
 }
+
