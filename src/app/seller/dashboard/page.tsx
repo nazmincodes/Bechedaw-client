@@ -261,7 +261,35 @@ export default function SellerDashboard() {
               Create Listing →
             </p>
           </Link>
+          {/* Profile Settings */}
+          <Link
+            href="/dashboard/seller/profile"
+            className="group rounded-2xl border border-[#ead6cc] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#9c4526] hover:shadow-lg"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-bold text-[#9c4526]">
+                  ACCOUNT MANAGEMENT
+                </p>
 
+                <h2 className="mt-3 text-2xl font-extrabold text-[#30231e]">
+                  Profile Settings
+                </h2>
+
+                <p className="mt-2 text-sm text-[#8b7b72]">
+                  Update your business and personal information.
+                </p>
+              </div>
+
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f5e7df] text-3xl transition group-hover:bg-[#9c4526]">
+                👤
+              </div>
+            </div>
+
+            <p className="mt-6 font-bold text-[#9c4526]">
+              Update Profile →
+            </p>
+          </Link>
         </div>
         {/* Orders */}
         <div className="rounded-2xl border border-[#ead6cc] bg-white p-6 shadow-sm sm:p-8">

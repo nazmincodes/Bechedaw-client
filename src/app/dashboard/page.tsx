@@ -672,6 +672,12 @@ export default function DashboardPage() {
 
               {[
                 {
+                  title: "Profile Settings",
+                  description: "Update your personal information.",
+                  icon: "👤",
+                  link: "/dashboard/user/profile",
+                },
+                {
                   title: "My Orders",
                   description: "Track and manage your purchases.",
                   icon: "📦",
